@@ -1,4 +1,6 @@
 <title>Siti Hajar BIM Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <meta name="description" content="Siti Hajar: BIM Specialist (MEP) modelling hydraulic services, multi-trade coordination and clash detection in Revit for Australian projects.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -26,12 +28,6 @@
   --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #111214; --ink: #eceef1; --muted: #8d9198; --hair: #2a2c30; --shade: #1b1d20;
-    --flow: #5aa7ff; --clash: #ff6a52; color-scheme: dark;
-  }
 }
 :root[data-theme="dark"] {
   --bg: #111214; --ink: #eceef1; --muted: #8d9198; --hair: #2a2c30; --shade: #1b1d20;
@@ -249,6 +245,10 @@ table.tb tr { border-top: 1px solid var(--hair); }
 .nav2 button { background: none; border: 0; padding: 0; cursor: pointer; font: 400 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: left; }
 .nav2 button:hover { color: var(--ink); }
 
+@media (max-width: 1024px) {
+  section.strip { grid-template-columns: 150px minmax(0, 1fr); gap: 20px 28px; }
+  .sheetbody { grid-template-columns: 240px minmax(0, 1fr); gap: 24px 32px; }
+}
 @media (max-width: 860px) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 24px; }
 }
@@ -260,6 +260,22 @@ table.tb tr { border-top: 1px solid var(--hair); }
   ol.tuts .sw { grid-column: 2; }
   .name { font-size: 22px; }
   .hero { aspect-ratio: 1 / 1; }
+  body { font-size: 14px; }
+  header.top { padding-block: 14px 12px; gap: 10px; }
+  .name { font-size: 19px; }
+  .sub { font-size: 10.5px; margin-top: 4px; }
+  nav.main { gap: 14px; }
+  nav.main a { font-size: 10.5px; letter-spacing: .1em; }
+  .filters { gap: 2px 14px; padding-block: 2px 12px; }
+  .filters button { font-size: 10px; }
+  .cap { flex-direction: column; gap: 2px; font-size: 9px; }
+  .cap .t { text-align: left; }
+  section.strip { padding-block: 32px 40px; }
+  .label, .btn { font-size: 10.5px; }
+  .lede { font-size: 19px; }
+  dl.facts dt, footer { font-size: 9.5px; }
+  table.tb { font-size: 12.5px; }
+  .marquee span { font-size: 26px; }
 }
 </style>
 
