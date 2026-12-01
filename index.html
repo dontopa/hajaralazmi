@@ -126,6 +126,8 @@ nav.main a:hover { color: var(--ink); }
 .lift { animation: lift 4s cubic-bezier(.6,0,.3,1) infinite; }
 .travel { animation: travel 4.5s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+footer { flex-wrap: wrap; }
+footer .disc { flex: 0 0 100%; padding-right: 20%; line-height: 1.6; color: var(--muted); text-transform: none; letter-spacing: .02em; }
 .refp { fill: none; stroke: var(--flow); stroke-width: .8; stroke-dasharray: 6 2 1 2; opacity: .75; vector-effect: non-scaling-stroke; }
 .refp.c { opacity: .45; }
 .glass { fill: var(--flow); opacity: .12; stroke: var(--ink); stroke-width: .7; vector-effect: non-scaling-stroke; }
@@ -336,6 +338,7 @@ table.tb tr { border-top: 1px solid var(--hair); }
   <footer>
     <span>© Siti Hajar</span>
     <span>Based in Malaysia · Working on Australian projects</span>
+    <span class="disc">Project images are excerpts of my own modelling work, shown for portfolio purposes only. Client and project names are withheld, and all rights remain with the respective owners.</span>
   </footer>
 </div>
 
@@ -392,7 +395,7 @@ const svg = (inner, label) => `<svg viewBox="0 0 200 200" role="img" aria-label=
 
 /* ---------- drawings: one per project ---------- */
 const DRAW = {
-  seafarers() { OX = 96; OY = 146; let s = '';
+  mixeduse() { OX = 96; OY = 146; let s = '';
     s += box(-50, -30, 0, 100, 56, 30);
     for (let x = -44; x < 48; x += 12) s += ln(P(x, 26, 3), P(x, 26, 20), 'l thin');
     for (const x of [-44, -20, 4, 28]) s += box(x, 26, 20, 18, 6, 2, false);
@@ -410,7 +413,7 @@ const DRAW = {
     s += pl([P(-62, 32, 4), P(-24, 32, 4), P(-24, 32, 32), P(-24, 18, 32), P(-24, 18, 104)], 'flow rev');
     s += ground(); s += `<text class="txt" x="14" y="190">DRAINAGE &amp; WATER FOR MIXED-USE DEVELOPMENT</text>`; return s; },
 
-  docklands() { OX = 104; OY = 140; let s = '';
+  apartments() { OX = 104; OY = 140; let s = '';
     const blk = (x, y, w, d, h) => { let t = box(x, y, 0, w, d, h);
       for (let z = 14; z < h; z += 14) { t += pl([P(x, y + d, z), P(x + w, y + d, z), P(x + w, y, z)], 'l thin');
         t += box(x + 4, y + d, z, w - 8, 6, 1.5, false); t += pl([P(x + 4, y + d + 6, z + 1.5), P(x + 4, y + d + 6, z + 7), P(x + w - 4, y + d + 6, z + 7), P(x + w - 4, y + d + 6, z + 1.5)], 'l thin'); }
@@ -567,7 +570,7 @@ const DRAW = {
       s += `<text class="txt" x="134" y="${y + 11}">${['COL 4.2m³', 'BEAM 1.8m³', 'SLAB 12m²', 'WALL 9m²'][i]}</text>`; });
     s += `<text class="txt" x="14" y="190">QUANTITY TAKE-OFF · NAVISWORKS</text>`; return s; },
 
-  argyle() { OX = 92; OY = 147; let s = '';
+  hotel() { OX = 92; OY = 147; let s = '';
     s += box(-36, -18, 0, 72, 28, 118);
     for (let z = 16; z < 118; z += 13) { s += pl([P(-36, 10, z), P(36, 10, z), P(36, -18, z)], 'l thin');
       for (let x = -30; x < 34; x += 9) s += ln(P(x, 10, z + 3), P(x + 5, 10, z + 3), 'l'); }
@@ -636,22 +639,22 @@ const DRAW = {
 /* ---------- content (DRAFT = guessed, Hajar to confirm) ---------- */
 const CATS = { hyd: 'Hydraulic', elec: 'Electrical', mech: 'Mech & Fire', struc: 'Structure', arc: 'Architecture & Family', auto: 'Plugins & Automation' };
 const PROJECTS = [
-  { id: 'seafarers', no: '01', cat: 'hyd', title: 'Hydraulic: Seafarers', draw: 'seafarers',
-    meta: [['Year', '2023–24'], ['Location', '731–739 Flinders Street, Melbourne'], ['Discipline', 'Hydraulic services'], ['Deliverables', 'Shop drawings: drainage, water & gas, setout'], ['Scale', '1:100 · A1'], ['Software', 'Revit', 1]],
-    desc: ['Seafarers is a mixed-use development on the Yarra River in Melbourne’s Northbank, one of the city’s last riverfront sites, linking the CBD to Docklands. It brings together 114 residences, 270 hotel rooms, an 800-seat conference centre, restaurants, retail and Seafarers Rest, a 3,500 m² public waterfront park.', 'I modelled the hydraulic services and produced the shop drawings floor by floor: sanitary drainage, water and gas reticulation, and setout drawings that fix every penetration and fixture position for the site team.'],
-    figs: [['img/sea-3d.jpg', '3D view of hydraulic systems'], ['img/sea-l10-drain-1.jpg', 'Level 10 drainage · part 1'], ['img/sea-l10-drain-2.jpg', 'Level 10 drainage · part 2'], ['img/sea-l10-water-1.jpg', 'Level 10 water & gas · part 1'], ['img/sea-l11-water-2.jpg', 'Level 11 water & gas · part 2'], ['img/sea-l9-setout.jpg', 'Level 9 setout · part 2'], ['img/sea-l14-setout.jpg', 'Level 14 setout · part 1']] },
-  { id: 'docklands', no: '02', cat: 'hyd', title: 'Hydraulic: Home Docklands', draw: 'docklands',
-    meta: [['Year', '2022'], ['Location', '685 La Trobe Street, Docklands, Melbourne'], ['Discipline', 'Hydraulic services'], ['Scope', 'Water & gas, drainage, typical apartment 3D sections'], ['Software', 'Revit', 1]],
-    desc: ['Two residential towers of 31 and 30 storeys next to Marvel Stadium, with 676 apartments, hotel-style amenities and a 5-star Green Star target.', 'I modelled the hydraulic services for the towers, including water and gas and roof drainage, and produced 3D sections of the typical apartment so the risers and branches could be checked floor by floor.'],
-    figs: [['img/docklands-tower.jpg', '3D view of tower hydraulic services'], ['img/docklands-apt.jpg', 'Typical apartment 3D section, water & gas and roof drainage plans'], ['img/docklands-sheet.jpg', 'Project sheet']] },
-  { id: 'adina', no: '03', cat: 'hyd', title: 'Hydraulic: Adina Hobart', draw: 'argyle',
-    meta: [['Year', '2025'], ['Location', '36 Argyle Street, Hobart'], ['Discipline', 'Hydraulic services'], ['Stage', 'Tender → construction issue'], ['Scope', 'Sanitary & stormwater drainage, water services, schematic, 3D isometric'], ['Scale', '1:100 · A1'], ['Software', 'Revit', 1]],
-    desc: ['A hotel development at 36 Argyle Street in central Hobart that I carried from tender through to construction issue.', 'I produced the full hydraulic drawing set: sanitary and stormwater drainage layouts from ground floor to level 4, water services layouts for every level, the water services schematic and the 3D drainage isometric, and kept them updated through each revision of the architecture.'],
-    figs: [['img/adina-iso.jpg', 'H700 · 3D isometric · sanitary & stormwater drainage'], ['img/adina-schematic.jpg', 'H600 · water services schematic'], ['img/adina-gf-drain.jpg', 'H300 · ground floor sanitary & stormwater drainage'], ['img/adina-l1-drain.jpg', 'H301 · level 01 sanitary & stormwater drainage'], ['img/adina-l4-drain.jpg', 'H304 · level 04 sanitary & stormwater drainage'], ['img/adina-l1-water.jpg', 'H401 · level 01 water services'], ['img/adina-l4-water.jpg', 'H404 · level 04 water services']] },
-  { id: 'coles', no: '04', cat: 'hyd', title: 'Hydraulic: Coles Preston', draw: 'store',
-    meta: [['Year', '2026'], ['Location', 'Store No. 5844, 30 St Georges Rd, Preston VIC'], ['Discipline', 'Hydraulic services'], ['Stage', 'Construction issue'], ['Scope', 'Sewer & water layouts, click & collect, plant room, condenser deck, Liquorland'], ['Scale', '1:100'], ['Software', 'Revit', 1]],
-    desc: ['A Coles supermarket refurbishment in Preston, with a new click & collect area, plant room, condenser deck and an adjoining Liquorland store.', 'I modelled the hydraulic services and produced the construction issue set: ground floor sewer and water layouts across the selling floor, coolrooms, bakery and deli, plus detailed layouts for the basement click & collect, plant room, condenser deck and Liquorland.'],
-    figs: [['img/coles-3d.jpg', '3D view of hydraulic services model'], ['img/coles-gf-sewer.jpg', 'H-R-300 · ground floor sewer layout'], ['img/coles-gf-water.jpg', 'H-R-400 · ground floor water layout'], ['img/coles-sewer-details.jpg', 'H-R-301 · click & collect, plant room, condenser deck, Liquorland · sewer'], ['img/coles-water-details.jpg', 'H-R-401 · click & collect, plant room, condenser deck, Liquorland · water']] },
+  { id: 'mixeduse', no: '01', cat: 'hyd', title: 'Hydraulic: Mixed-Use, Melbourne', draw: 'mixeduse',
+    meta: [['Year', '2023–24'], ['Location', 'Melbourne, Australia'], ['Discipline', 'Hydraulic services'], ['Deliverables', 'Shop drawings: drainage, water & gas, setout'], ['Software', 'Revit']],
+    desc: ['A large riverfront mixed-use development in Melbourne combining apartments, a hotel, a conference centre, restaurants and retail.', 'I modelled the hydraulic services and produced shop drawings floor by floor: sanitary drainage, water and gas reticulation, and setout drawings that fix every penetration and fixture position for the site team. Shown here: the 3D model and excerpts of a typical floor.'],
+    figs: [['img/mixed-3d.jpg', '3D view of hydraulic systems'], ['img/mixed-drain.jpg', 'Excerpt · typical floor sanitary drainage'], ['img/mixed-water.jpg', 'Excerpt · typical floor water & gas']] },
+  { id: 'apartments', no: '02', cat: 'hyd', title: 'Hydraulic: Apartments, Melbourne', draw: 'apartments',
+    meta: [['Year', '2022'], ['Location', 'Melbourne, Australia'], ['Discipline', 'Hydraulic services'], ['Scope', 'Water & gas, drainage, typical apartment 3D sections'], ['Software', 'Revit']],
+    desc: ['Two high-rise residential towers of around 30 storeys each, with several hundred apartments and shared amenities.', 'I modelled the hydraulic services for the towers, including water and gas and roof drainage, and produced 3D sections of the typical apartment so the risers and branches could be checked floor by floor.'],
+    figs: [['img/apt-tower.jpg', '3D view of tower hydraulic services'], ['img/apt-section.jpg', 'Typical apartment 3D section']] },
+  { id: 'hotel', no: '03', cat: 'hyd', title: 'Hydraulic: Hotel, Hobart', draw: 'hotel',
+    meta: [['Year', '2025'], ['Location', 'Hobart, Australia'], ['Discipline', 'Hydraulic services'], ['Stage', 'Tender → construction issue'], ['Scope', 'Sanitary & stormwater drainage, water services, schematic, 3D isometric'], ['Software', 'Revit']],
+    desc: ['A hotel development in central Hobart that I carried from tender through to construction issue.', 'I produced the hydraulic drawing set: sanitary and stormwater drainage layouts, water services layouts for every level, the water services schematic and the 3D drainage isometric, and kept them updated through each revision of the architecture. Shown here: the 3D isometric and excerpts of the schematic and a typical floor.'],
+    figs: [['img/hotel-iso.jpg', '3D isometric · sanitary & stormwater drainage'], ['img/hotel-water.jpg', 'Excerpt · water services schematic'], ['img/hotel-drain.jpg', 'Excerpt · level 01 sanitary & stormwater drainage']] },
+  { id: 'supermarket', no: '04', cat: 'hyd', title: 'Hydraulic: Supermarket, Melbourne', draw: 'store',
+    meta: [['Year', '2026'], ['Location', 'Melbourne, Australia'], ['Discipline', 'Hydraulic services'], ['Stage', 'Construction issue'], ['Scope', 'Sewer & water layouts, click & collect, plant room, condenser deck'], ['Software', 'Revit']],
+    desc: ['A supermarket refurbishment with a new click & collect area, plant room, condenser deck and an adjoining retail tenancy.', 'I modelled the hydraulic services and produced the construction issue set: sewer and water layouts across the selling floor, coolrooms, bakery and deli, plus detailed layouts for the click & collect area, plant room and condenser deck. Shown here: the 3D model and excerpts of the sewer and water layouts.'],
+    figs: [['img/market-3d.jpg', '3D view of hydraulic services model'], ['img/market-sewer.jpg', 'Excerpt · ground floor sewer layout'], ['img/market-water.jpg', 'Excerpt · ground floor water layout']] },
   { id: 'cuab', no: '05', cat: 'elec', title: 'Electrical: Central Utilities & Admin Building', draw: 'electrical',
     meta: [['Year', '2022'], ['Discipline', 'Electrical · cable tray & trunking'], ['Level of detail', 'LOD 300'], ['Scope', 'Trunking system, custom tee & bend fitting families'], ['Software', 'Revit', 1]],
     desc: ['Cable tray and trunking system for a central utilities and administration building, modelled to LOD 300.', 'I also built the tray fitting families, a horizontal tee and a horizontal bend, with parameters for tray width, length and bend radius so they adapt to every run.'],
@@ -669,13 +672,13 @@ const PROJECTS = [
     desc: ['Construction drawings for a full kitchen and laundry fit-out: plans, sections and 3D views of every cabinet, with pull-out trays, tall pantry baskets, concealed LED lighting, socket positions and ventilation panels all dimensioned for the joiner.', 'Golden Kitchen is a dry and wet kitchen design modelled in Revit 2026. The dry kitchen has an arched display wall with floating oak shelves, a glass display cabinet with reeded doors and an island table; the wet kitchen has a sink and hob run with a dish rack, tall pantry and store. The drawings cover the layout plan, six annotated cabinet elevations with finishes (oak veneer, cream and taupe lacquer, travertine backsplash, quartz worktop) and 3D proposal views.'],
     figs: [['img/kitchen-3d.jpg', 'KC plan, 3D plan and render'], ['img/kitchen-section.jpg', 'KC 1 and island sections with fittings'], ['img/kitchen-render.jpg', 'Laundry cabinet render and sections'], ['img/siarah-3d01.jpg', 'Golden Kitchen · dry kitchen overall'], ['img/siarah-display.jpg', 'Golden Kitchen · arched display wall'], ['img/siarah-sink.jpg', 'Golden Kitchen · dry kitchen sink corner'], ['img/siarah-3d02.jpg', 'Golden Kitchen · display wall proposal'], ['img/siarah-3d03.jpg', 'Golden Kitchen · sink corner and glass cabinet'], ['img/siarah-3d04.jpg', 'Golden Kitchen · wet kitchen'], ['img/siarah-plan.jpg', 'Golden Kitchen · kitchen layout plan'], ['img/siarah-e03.jpg', 'Elev 03 · glass display cabinet'], ['img/siarah-e01.jpg', 'Elev 01 · dry kitchen sink wall'], ['img/siarah-e02.jpg', 'Elev 02 · dry kitchen hob wall'], ['img/siarah-e04.jpg', 'Elev 04 · dry kitchen display wall'], ['img/siarah-e05.jpg', 'Elev 05 · wet kitchen sink and hob wall'], ['img/siarah-e06.jpg', 'Elev 06 · wet kitchen west wall']] },
   { id: 'schematic', no: '09', cat: 'hyd', title: 'Schematic', draw: 'siphon',
-    meta: [['Project', 'Home Docklands, Melbourne'], ['Year', '2022–24'], ['Discipline', 'Hydraulic · roof drainage'], ['System', 'Siphonic roof drainage, Tower 1 & Tower 2 terraces'], ['Software', 'Geberit ProPlanner']],
-    desc: ['Siphonic roof drainage schematics for the terraces of both Home Docklands towers, designed in Geberit ProPlanner. Each schematic sizes every pipe run level by level, from the terrace outlets down the stack.', 'It was my first time using ProPlanner, and I picked it up quickly on a live project.'],
-    figs: [['img/schematic-t1.jpg', 'Tower 1 terrace siphonic schematic'], ['img/schematic-t2.jpg', 'Tower 2 terraces siphonic schematic']] },
+    meta: [['Project', 'Residential towers, Melbourne'], ['Year', '2022–24'], ['Discipline', 'Hydraulic · roof drainage'], ['System', 'Siphonic roof drainage, Tower 1 & Tower 2 terraces'], ['Software', 'Geberit ProPlanner']],
+    desc: ['Siphonic roof drainage schematics for the terraces of two residential towers, designed in Geberit ProPlanner. Each schematic sizes every pipe run level by level, from the terrace outlets down the stack.', 'It was my first time using ProPlanner, and I picked it up quickly on a live project.'],
+    figs: [['img/siphon-t1.jpg', 'Tower 1 terrace siphonic schematic'], ['img/siphon-t2.jpg', 'Tower 2 terraces siphonic schematic']] },
   { id: 'roof', no: '10', cat: 'arc', title: 'Revit Family', draw: 'house',
     meta: [['Discipline', 'Revit content'], ['Scope', 'Roof tile & ridge families, prefabrication families'], ['Software', 'Revit']],
-    desc: ['Parametric Revit families built for real projects. For a pavilion roof, terracotta tile and hip and ridge shingle families with width, length and radius parameters model the roof covering as real components.', 'For Home Docklands, prefabrication families for the floor waste fire collar, type A balcony outlet and island bench cast-ins, detailed for factory prefabrication shop drawings.'],
-    figs: [['img/roof-family.jpg', 'Roof assembly and tile family parameters'], ['img/revit-prefab.jpg', 'Prefabrication families · fire collar, balcony outlet, cast-ins']] },
+    desc: ['Parametric Revit families built for real projects. For a pavilion roof, terracotta tile and hip and ridge shingle families with width, length and radius parameters model the roof covering as real components.', 'For a residential tower project, prefabrication families for the floor waste fire collar, type A balcony outlet and island bench cast-ins, detailed for factory prefabrication shop drawings.'],
+    figs: [['img/roof-family.jpg', 'Roof assembly and tile family parameters'], ['img/family-prefab.jpg', 'Prefabrication families · fire collar, balcony outlet, cast-ins']] },
   { id: 'plugins', no: '11', cat: 'auto', title: 'Plugins', draw: 'plugins',
     meta: [['Plugins', 'SitiSpace Revit add-in: Add Penetration, Create Group, Multiple Group, Multiple CAD Link'], ['Platform', 'Revit 2025'], ['Scripts', 'Dynamo for Revit and Civil 3D'], ['Examples', 'Duplicating sheets, rotating elements, Civil 3D new layer']],
     desc: ['SitiSpace is my own Revit add-in, with its own tab on the ribbon. It groups the tools I built for the tasks I repeat most on hydraulic projects: placing penetrations, placing groups in bulk and linking many CAD files at once.', 'Alongside it, my Dynamo scripts duplicate drawings in bulk with a prefix or suffix before they go on new sheets, rotate any number of elements to a set angle in one step, and move Civil 3D objects onto a new layer in one run instead of four manual steps.'],
@@ -748,7 +751,7 @@ document.getElementById('copy').addEventListener('click', async e => {
 
 /* ---------- project sheet ---------- */
 const sheet = document.getElementById('sheet');
-const DRAFT = '<span class="draft" title="Guessed from your current site. Please confirm.">Draft</span>';
+const DRAFT = '';
 let lastTile = null;
 function openSheet(id) {
   const i = PROJECTS.findIndex(p => p.id === id); if (i < 0) { closeSheet(false); return; }
