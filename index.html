@@ -1,0 +1,812 @@
+<title>Siti Hajar BIM Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+/* Layout: a drawing-register grid of animated line drawings (one per project), opening into project sheets; quiet about/tutorials/contact strips below. */
+:root {
+  --bg: #ffffff;
+  --ink: #141517;
+  --muted: #74777d;
+  --hair: #e3e5e8;
+  --shade: #f1f3f5;
+  --flow: #1f7ae0;      /* hydraulic cold-water blue: the only accent, used for things that move */
+  --clash: #d9412b;     /* semantic: clash marker only */
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111214; --ink: #eceef1; --muted: #8d9198; --hair: #2a2c30; --shade: #1b1d20;
+    --flow: #5aa7ff; --clash: #ff6a52; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111214; --ink: #eceef1; --muted: #8d9198; --hair: #2a2c30; --shade: #1b1d20;
+  --flow: #5aa7ff; --clash: #ff6a52; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 15px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--flow); outline-offset: 3px; }
+
+/* Header */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg);
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+  padding-block: 22px 18px;
+}
+.name { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: .01em; line-height: 1; text-transform: uppercase; text-decoration: none; }
+.sub { font-family: var(--display); font-weight: 300; font-size: 12.5px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; margin-top: 6px; }
+nav.main { display: flex; gap: 22px; flex-wrap: wrap; }
+nav.main a { font-family: var(--display); font-weight: 300; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+nav.main a:hover { color: var(--ink); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 6px 20px; padding-block: 4px 18px; }
+.filters button {
+  font: 400 11.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  background: none; border: 0; padding: 6px 0; color: var(--muted); cursor: pointer; border-bottom: 1px solid transparent;
+}
+.filters button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* Grid of drawings */
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 40px; padding-block: 8px 72px; }
+.tile {
+  position: relative; display: block; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; text-align: left;
+  transition: opacity .35s ease;
+}
+.tile .frame { position: relative; aspect-ratio: 1 / 1; max-width: 100%; }
+.tile svg { width: 100%; height: 100%; display: block; }
+.tile .frame::before, .tile .frame::after {
+  content: ""; position: absolute; width: 14px; height: 14px; border-color: var(--ink); border-style: solid; opacity: 0; transition: opacity .25s;
+}
+.tile .frame::before { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.tile .frame::after { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+.tile:hover .frame::before, .tile:hover .frame::after, .tile:focus-visible .frame::before, .tile:focus-visible .frame::after { opacity: 1; }
+.cap { display: flex; justify-content: space-between; gap: 8px; font: 400 10.5px/1.35 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.cap .t { color: var(--ink); opacity: 0; transform: translateY(-3px); transition: opacity .25s, transform .25s; text-align: right; }
+.tile:hover .cap .t, .tile:focus-visible .cap .t { opacity: 1; transform: none; }
+@media (hover: none) { .cap .t { opacity: 1; transform: none; } }
+.tile.dim { opacity: .12; }
+.cap span:first-child { white-space: nowrap; flex-shrink: 0; }
+
+/* SVG drawing language */
+.f { fill: var(--bg); stroke: var(--ink); stroke-width: 1.1; stroke-linejoin: round; }
+.f.s { fill: var(--shade); }
+.l { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.l.thin { stroke-width: .7; }
+.l.thick { stroke-width: 3.4; }
+.l.hint { stroke: var(--muted); stroke-width: .7; stroke-dasharray: 2 3; }
+.flow { fill: none; stroke: var(--flow); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 5 7; animation: flow 1.4s linear infinite; }
+.flow.rev { animation-direction: reverse; }
+.pulse { fill: none; stroke: var(--flow); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 14 400; animation: pulse 2.6s linear infinite; }
+.dot { fill: var(--ink); }
+.fillflow { fill: var(--flow); opacity: .28; }
+.txt { font: 500 6.5px var(--mono); fill: var(--muted); letter-spacing: .06em; }
+.clash { fill: none; stroke: var(--clash); stroke-width: 1.6; transform-box: fill-box; transform-origin: center; animation: ring 1.6s ease-out infinite; }
+.clashdot { fill: var(--clash); }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+@keyframes pulse { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -414; } }
+@keyframes ring { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes rise { 0%, 8% { transform: translateY(0); } 92%, 100% { transform: translateY(var(--rise)); } }
+@keyframes lift { 0%, 20% { transform: translateY(0); } 50%, 70% { transform: translateY(var(--lift)); } 100% { transform: translateY(0); } }
+@keyframes travel { 0% { transform: translate(0,0); } 100% { transform: translate(var(--dx), var(--dy)); } }
+@keyframes blink { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+@keyframes swing { 0% { transform: rotate(-38deg); } 100% { transform: rotate(38deg); } }
+@keyframes arc { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes appear { 0%, 8% { opacity: 0; } 18%, 80% { opacity: 1; } 92%, 100% { opacity: 0; } }
+@keyframes deal { 0%, 15% { transform: translate(0,0); opacity: 1; } 60% { transform: translate(46px,-6px); opacity: 1; } 75%, 100% { transform: translate(46px,-6px); opacity: 0; } }
+.appear { animation: appear 4.8s ease-in-out infinite; }
+.deal { animation: deal 3.2s ease-in-out infinite; }
+@keyframes pull { 0%, 20% { transform: translate(0,0); } 50%, 75% { transform: translate(var(--dx), var(--dy)); } 100% { transform: translate(0,0); } }
+@keyframes turn { 0%, 25% { transform: rotate(0deg); } 50%, 100% { transform: rotate(45deg); } }
+@keyframes sag { 0%, 30% { opacity: 0; } 55%, 85% { opacity: 1; } 100% { opacity: 0; } }
+.pull { animation: pull 4s cubic-bezier(.6,0,.3,1) infinite; }
+.turn { transform-box: fill-box; transform-origin: center; animation: turn 3.6s cubic-bezier(.6,0,.3,1) infinite alternate; }
+.sag { animation: sag 3.6s ease-in-out infinite; }
+.rise { animation: rise 4.8s steps(6, end) infinite; }
+.lift { animation: lift 4s cubic-bezier(.6,0,.3,1) infinite; }
+.travel { animation: travel 4.5s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.refp { fill: none; stroke: var(--flow); stroke-width: .8; stroke-dasharray: 6 2 1 2; opacity: .75; vector-effect: non-scaling-stroke; }
+.refp.c { opacity: .45; }
+.glass { fill: var(--flow); opacity: .12; stroke: var(--ink); stroke-width: .7; vector-effect: non-scaling-stroke; }
+.l.dash { stroke-dasharray: 3 2; }
+.flexw * { vector-effect: non-scaling-stroke; }
+.flexw { transform-box: view-box; transform-origin: 100px 80px; animation: flexw 6s cubic-bezier(.6,0,.3,1) infinite; }
+@keyframes flexw { 0%, 35% { transform: scaleX(1); } 50%, 85% { transform: scaleX(1.5); } 100% { transform: scaleX(1); } }
+.dim.a { animation: dimA 6s steps(1, end) infinite; }
+.dim.b { animation: dimB 6s steps(1, end) infinite; }
+.hl.a { animation: hlA 6s steps(1, end) infinite; }
+.hl.b { animation: hlB 6s steps(1, end) infinite; }
+@keyframes hlA { 0%, 42% { opacity: .2; } 43%, 92% { opacity: 0; } 93%, 100% { opacity: .2; } }
+@keyframes hlB { 0%, 42% { opacity: 0; } 43%, 92% { opacity: .2; } 93%, 100% { opacity: 0; } }
+@keyframes dimA { 0%, 42% { opacity: 1; } 43%, 92% { opacity: 0; } 93%, 100% { opacity: 1; } }
+@keyframes dimB { 0%, 42% { opacity: 0; } 43%, 92% { opacity: 1; } 93%, 100% { opacity: 0; } }
+.hl { fill: var(--flow); opacity: .18; }
+@media (prefers-reduced-motion: reduce) { .flexw, .dim.a, .dim.b, .hl.a, .hl.b { animation: none; } .dim.b, .hl.b { opacity: 0; } }
+
+.spin { animation: spin 1.6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+.blink { animation: blink 1.8s ease-in-out infinite; }
+.swing { transform-box: view-box; animation: swing 6s ease-in-out infinite alternate; }
+.sun { offset-rotate: 0deg; animation: arc 6s ease-in-out infinite alternate; fill: var(--bg); stroke: var(--ink); stroke-width: 1.1; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .marquee .track { transform: none; }
+}
+
+/* Sections below the grid */
+section.strip { border-top: 1px solid var(--hair); padding-block: 44px 56px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px 40px; }
+.label { font: 400 11.5px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-family: var(--display); font-weight: 300; font-size: clamp(22px, 3vw, 30px); line-height: 1.25; letter-spacing: -.005em; max-width: 30ch; text-wrap: balance; margin: 0 0 22px; }
+.lede b { font-weight: 800; }
+.prose { max-width: 62ch; color: var(--ink); }
+.prose p { margin: 0 0 14px; }
+dl.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; margin: 26px 0 0; max-width: 680px; }
+dl.facts div { border-top: 1px solid var(--hair); padding-top: 10px; min-width: 0; }
+dl.facts dt { font: 400 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+dl.facts dd { margin: 4px 0 0; }
+ol.tuts { list-style: none; margin: 0; padding: 0; max-width: 720px; }
+ol.tuts li { border-top: 1px solid var(--hair); }
+ol.tuts li:last-child { border-bottom: 1px solid var(--hair); }
+ol.tuts a { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; padding: 12px 0; text-decoration: none; align-items: baseline; }
+ol.tuts .n { font: 400 11px var(--mono); color: var(--muted); }
+ol.tuts .sw { font: 400 10.5px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+ol.tuts a:hover .tt { text-decoration: underline; text-underline-offset: 3px; }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.mail code { font: 500 clamp(17px, 2.6vw, 24px) var(--display); user-select: all; word-break: break-all; }
+.btn { font: 400 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; background: none; color: var(--ink); border: 1px solid var(--ink); padding: 8px 12px; cursor: pointer; }
+.btn:hover { background: var(--ink); color: var(--bg); }
+footer { padding-block: 24px 40px; font: 400 10.5px var(--mono); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--hair); }
+
+/* Project sheet (overlay) */
+.sheet { position: fixed; inset: 0; z-index: 20; background: var(--bg); overflow-y: auto; overscroll-behavior: contain;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 20px 14px; }
+.marquee { overflow: hidden; border-block: 1px solid var(--ink); padding-block: 6px; margin-bottom: 0; }
+.marquee .track { display: flex; width: max-content; animation: scrollx 22s linear infinite; }
+.marquee span { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 6vw, 56px); line-height: 1.05; text-transform: uppercase; white-space: nowrap; padding-right: .5em; }
+@keyframes scrollx { to { transform: translateX(-50%); } }
+.hero { display: grid; place-items: center; background: var(--shade); aspect-ratio: 16 / 8; max-width: 100%; margin-top: 18px; }
+.hero svg { width: min(420px, 80%); height: auto; aspect-ratio: 1 / 1; }
+.hero .f { fill: var(--shade); }
+.hero .f.s { fill: var(--bg); }
+.sheetbody { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px 48px; padding-block: 32px 40px; }
+table.tb { width: 100%; border-collapse: collapse; font-size: 13.5px; align-self: start; }
+table.tb th { font: 400 10.5px var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 8px 12px 8px 0; vertical-align: top; white-space: nowrap; font-weight: 400; }
+table.tb td { padding: 8px 0; vertical-align: top; }
+table.tb tr { border-top: 1px solid var(--hair); }
+.draft { display: inline-block; font: 500 9.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--flow); border: 1px solid currentColor; padding: 1px 5px; margin-left: 6px; vertical-align: 1px; }
+.slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; padding-bottom: 60px; }
+.slots figure { margin: 0; min-width: 0; }
+.slots figure.wide { grid-column: 1 / -1; }
+.slots img { display: block; width: 100%; height: auto; max-width: 100%; background: #fff; border: 1px solid var(--hair); }
+.slots figcaption { font: 400 11px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.hero.photo { display: block; aspect-ratio: auto; background: none; }
+.hero.photo .cap2 { font: 400 11px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.hero.photo img { background: #fff; border: 1px solid var(--hair); display: block; width: 100%; height: auto; max-height: 78vh; object-fit: contain; }
+.slot { border: 1px dashed var(--muted); aspect-ratio: 4 / 3; max-width: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; min-width: 0; }
+.slot .fn { font: 400 11px var(--mono); color: var(--ink); word-break: break-all; }
+.slot .why { font-size: 12.5px; color: var(--muted); }
+[hidden] { display: none !important; }
+.zoomable { cursor: zoom-in; }
+/* Revit ribbon replica (SitiSpace tab): a fixed light UI surface in both themes */
+.rv { --rv-bg: #f5f5f5; --rv-panel: #fbfbfb; --rv-ink: #1b1b1b; --rv-muted: #5d5d5d; --rv-line: #d6d6d6; --rv-tab: #e8e8e8; --rv-hot: #d7e8fa; --rv-hotline: #7eb4ea;
+  background: var(--rv-bg); color: var(--rv-ink); border: 1px solid var(--rv-line); font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-size: 12px; max-width: 100%; overflow-x: auto; }
+.rv .rvtabs { display: flex; gap: 0; background: var(--rv-tab); border-bottom: 1px solid var(--rv-line); white-space: nowrap; overflow: hidden; }
+.rv .rvtabs span { padding: 5px 10px; color: var(--rv-muted); }
+.rv .rvtabs span.on { background: var(--rv-panel); color: var(--rv-ink); border: 1px solid var(--rv-line); border-bottom-color: var(--rv-panel); margin-bottom: -1px; font-weight: 600; }
+.rv .rvpanels { display: flex; background: var(--rv-panel); min-width: max-content; }
+.rv .rvpanel { display: flex; flex-direction: column; border-right: 1px solid var(--rv-line); padding: 6px 6px 0; }
+.rv .rvbtns { display: flex; gap: 2px; align-items: flex-start; }
+.rv button.rvb { all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 3px; width: 82px; padding: 4px 2px 5px; border: 1px solid transparent; text-align: center; line-height: 1.2; cursor: pointer; color: var(--rv-ink); }
+.rv button.rvb:hover, .rv button.rvb[aria-pressed="true"] { background: var(--rv-hot); border-color: var(--rv-hotline); }
+.rv button.rvb:focus-visible { outline: 2px solid var(--rv-hotline); outline-offset: 1px; }
+.rv button.rvb svg { width: 34px; height: 34px; }
+.rv .rvtitle { text-align: center; color: var(--rv-muted); padding: 5px 4px 4px; border-top: 1px solid var(--rv-line); margin-top: 4px; white-space: nowrap; }
+.rvinfo { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: start; border: 1px solid var(--hair); border-top: 0; padding: 16px; background: var(--bg); }
+.rvinfo .ic { width: 56px; height: 56px; background: #fbfbfb; border: 1px solid var(--hair); display: grid; place-items: center; }
+.rvinfo .ic svg { width: 40px; height: 40px; }
+.rvinfo h3 { margin: 0 0 4px; font: 600 15px var(--body); }
+.rvinfo p { margin: 0; color: var(--ink); max-width: 62ch; }
+.rvinfo .pn { font: 400 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.lb { position: fixed; inset: 0; z-index: 40; background: var(--bg); display: flex; flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.lb .lbbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--hair); }
+.lb .lbcap { font: 400 11px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); min-width: 0; }
+.lb .lbtools { display: flex; gap: 6px; flex-wrap: wrap; }
+.lb .lbtools .btn { padding: 6px 10px; min-width: 36px; }
+.lb .stage { flex: 1; overflow: hidden; position: relative; cursor: grab; touch-action: none; background: var(--shade); }
+.lb .stage.drag { cursor: grabbing; }
+.lb .stage img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; user-select: none; -webkit-user-drag: none; background: #fff; }
+.lb .hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font: 400 10.5px var(--mono); color: var(--muted); background: var(--bg); padding: 4px 8px; border: 1px solid var(--hair); pointer-events: none; white-space: nowrap; }
+.nav2 { display: flex; justify-content: space-between; gap: 12px; padding-block: 0 48px; border-top: 1px solid var(--hair); padding-top: 18px; }
+.nav2 button { background: none; border: 0; padding: 0; cursor: pointer; font: 400 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: left; }
+.nav2 button:hover { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 24px; }
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+  section.strip, .sheetbody { grid-template-columns: minmax(0, 1fr); }
+  dl.facts, .slots { grid-template-columns: minmax(0, 1fr); }
+  ol.tuts a { grid-template-columns: 40px minmax(0, 1fr); }
+  ol.tuts .sw { grid-column: 2; }
+  .name { font-size: 22px; }
+  .hero { aspect-ratio: 1 / 1; }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <a class="name" href="#top">Siti Hajar</a>
+      <div class="sub">BIM Portfolio</div>
+    </div>
+    <nav class="main" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#tutorials">Tutorials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div id="work" class="filters" role="group" aria-label="Filter projects"></div>
+    <div class="grid" id="grid"></div>
+
+    <section class="strip" id="about">
+      <div class="label">About</div>
+      <div>
+        <p class="lede"><b>BIM specialist</b> modelling, coordinating and automating building services.</p>
+        <div class="prose">
+          <p>I'm a BIM specialist working remotely from Malaysia for an Australian engineering consultancy. My day-to-day is MEP modelling, mostly hydraulics: risers, reticulation and plant rooms, coordinated with structure and architecture until the clashes are gone and the drawings are ready to issue.</p>
+          <p>I have an architecture degree, so I read a model the way the design team does. Where the same task comes up again and again, I build a Dynamo graph or a Revit plugin to do it. I also teach Revit, Navisworks, Dynamo and Civil 3D through workshops and video tutorials.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Current role</dt><dd>BIM Specialist (MEP), Australian engineering consultancy</dd></div>
+          <div><dt>Focus</dt><dd>Hydraulic services modelling, multi-trade coordination, clash detection</dd></div>
+          <div><dt>Automation</dt><dd>Dynamo, Revit plugins, batch documentation tools</dd></div>
+          <div><dt>Software</dt><dd>Revit, Navisworks, Civil 3D, Dynamo, Autodesk Build</dd></div>
+          <div><dt>Education</dt><dd>B.Arch (Hons), University of Nottingham</dd></div>
+          <div><dt>Teaching</dt><dd>Workshops and video tutorials in Revit, Navisworks, Dynamo and Civil 3D</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="strip" id="tutorials">
+      <div class="label">Video tutorials</div>
+      <ol class="tuts" id="tuts"></ol>
+    </section>
+
+    <section class="strip" id="contact">
+      <div class="label">Contact</div>
+      <div>
+        <p class="lede">Ready to optimise your BIM workflow?</p>
+        <div class="mail">
+          <code id="email">hajaralazmi23@gmail.com</code>
+          <button class="btn" id="copy" type="button">Copy email</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Siti Hajar</span>
+    <span>Based in Malaysia · Working on Australian projects</span>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="wrap">
+    <div class="bar">
+      <div>
+        <div class="name" style="font-size:18px">Siti Hajar</div>
+        <div class="sub" id="sheet-no"></div>
+      </div>
+      <button class="btn" id="close" type="button">Close ✕</button>
+    </div>
+    <div class="marquee" aria-hidden="true"><div class="track" id="marq"></div></div>
+    <h1 id="sheet-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></h1>
+    <div class="hero" id="hero"></div>
+    <div class="sheetbody">
+      <table class="tb" id="tb"></table>
+      <div class="prose" id="desc"></div>
+    </div>
+    <div class="label" style="padding-bottom:12px" id="figlabel">Drawings &amp; views</div>
+    <div class="slots" id="slots"></div>
+    <div class="nav2"><button id="prev" type="button"></button><button id="next" type="button"></button></div>
+  </div>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lbbar">
+    <span class="lbcap" id="lbcap"></span>
+    <div class="lbtools">
+      <button class="btn" type="button" id="lbout" aria-label="Zoom out">−</button>
+      <button class="btn" type="button" id="lbfit">Fit</button>
+      <button class="btn" type="button" id="lbin" aria-label="Zoom in">+</button>
+      <button class="btn" type="button" id="lbclose">Close ✕</button>
+    </div>
+  </div>
+  <div class="stage" id="lbstage"><img id="lbimg" alt=""><span class="hint">Scroll or pinch to zoom · drag to move · double-click to zoom in</span></div>
+</div>
+<script>
+/* ---------- isometric helpers ---------- */
+let OX = 100, OY = 140;
+const C = 0.866;
+const P = (x, y, z) => [+(OX + (x - y) * C).toFixed(1), +(OY + (x + y) * 0.5 - z).toFixed(1)];
+const pts = a => a.map(p => p.join(',')).join(' ');
+const poly = (a, cls = 'f') => `<polygon class="${cls}" points="${pts(a)}"/>`;
+const pl = (a, cls = 'l') => `<polyline class="${cls}" points="${pts(a)}"/>`;
+const ln = (a, b, cls = 'l') => pl([a, b], cls);
+function box(x, y, z, w, d, h, shade = true) {
+  return poly([P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x + w, y, z + h)], shade ? 'f s' : 'f') +
+         poly([P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x, y + d, z + h)]) +
+         poly([P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)]);
+}
+const ground = (r = 70) => pl([P(-r, r * .3, 0), P(r * .3, r * .3, 0)], 'l hint');
+const svg = (inner, label) => `<svg viewBox="0 0 200 200" role="img" aria-label="${label}">${inner}</svg>`;
+
+/* ---------- drawings: one per project ---------- */
+const DRAW = {
+  seafarers() { OX = 96; OY = 146; let s = '';
+    s += box(-50, -30, 0, 100, 56, 30);
+    for (let x = -44; x < 48; x += 12) s += ln(P(x, 26, 3), P(x, 26, 20), 'l thin');
+    for (const x of [-44, -20, 4, 28]) s += box(x, 26, 20, 18, 6, 2, false);
+    s += ln(P(-50, 26, 22), P(50, 26, 22), 'l thin');
+    s += box(-30, -22, 30, 52, 36, 80);
+    for (let z = 42; z < 110; z += 11) { s += pl([P(-30, 14, z), P(22, 14, z), P(22, -22, z)], 'l thin');
+      for (let x = -26; x < 20; x += 8) s += ln(P(x, 14, z + 3), P(x + 4, 14, z + 3), 'l'); }
+    s += box(-14, -10, 110, 20, 14, 8, false);
+    s += ln(P(16, 18, 108), P(16, 18, 32), 'l thick'); s += ln(P(16, 30, 30), P(16, 30, 0), 'l thick');
+    for (let z = 42; z < 110; z += 22) s += pl([P(-8, 18, z + 5), P(16, 18, z)], 'l');
+    s += pl([P(16, 18, 106), P(16, 18, 32), P(16, 30, 30), P(16, 30, 0), P(16, 44, 0)], 'flow');
+    for (let z = 42; z < 110; z += 22) s += pl([P(-8, 18, z + 5), P(16, 18, z)], 'flow');
+    s += box(-72, 28, 0, 10, 8, 8);
+    s += pl([P(-62, 32, 4), P(-24, 32, 4), P(-24, 32, 32), P(-24, 18, 32), P(-24, 18, 104)], 'l');
+    s += pl([P(-62, 32, 4), P(-24, 32, 4), P(-24, 32, 32), P(-24, 18, 32), P(-24, 18, 104)], 'flow rev');
+    s += ground(); s += `<text class="txt" x="14" y="190">DRAINAGE &amp; WATER FOR MIXED-USE DEVELOPMENT</text>`; return s; },
+
+  docklands() { OX = 104; OY = 140; let s = '';
+    const blk = (x, y, w, d, h) => { let t = box(x, y, 0, w, d, h);
+      for (let z = 14; z < h; z += 14) { t += pl([P(x, y + d, z), P(x + w, y + d, z), P(x + w, y, z)], 'l thin');
+        t += box(x + 4, y + d, z, w - 8, 6, 1.5, false); t += pl([P(x + 4, y + d + 6, z + 1.5), P(x + 4, y + d + 6, z + 7), P(x + w - 4, y + d + 6, z + 7), P(x + w - 4, y + d + 6, z + 1.5)], 'l thin'); }
+      return t; };
+    s += blk(-54, -14, 32, 28, 84);
+    s += blk(2, -26, 40, 30, 112);
+    s += ln(P(40, 12, 110), P(40, 12, 0), 'l thick');
+    s += pl([P(40, 12, 108), P(40, 12, 0), P(40, 30, 0)], 'flow');
+    s += ln(P(-24, 20, 82), P(-24, 20, 0), 'l thick');
+    s += pl([P(-24, 20, 80), P(-24, 20, 0), P(-24, 34, 0), P(40, 34, 0), P(40, 30, 0)], 'flow');
+    s += box(-76, 20, 0, 10, 8, 8);
+    s += pl([P(-66, 24, 4), P(-52, 24, 4), P(-52, 18, 4), P(-52, 18, 80)], 'l');
+    s += pl([P(-66, 24, 4), P(-52, 24, 4), P(-52, 18, 4), P(-52, 18, 80)], 'flow rev');
+    s += ground(); s += `<text class="txt" x="14" y="190">DRAINAGE &amp; WATER FOR APARTMENTS</text>`; return s; },
+
+  plant() { OX = 96; OY = 128; let s = '';
+    const t = P(-30, -10, 0), rx = 22, ry = 12.7;
+    s += `<path class="f s" d="M${t[0] - rx},${t[1] - 54} L${t[0] - rx},${t[1]} A${rx},${ry} 0 0 0 ${t[0] + rx},${t[1]} L${t[0] + rx},${t[1] - 54} Z"/>`;
+    s += `<ellipse class="f" cx="${t[0]}" cy="${t[1] - 54}" rx="${rx}" ry="${ry}"/>`;
+    s += box(20, 10, 0, 22, 16, 16);
+    s += box(20, 34, 0, 22, 16, 16);
+    s += pl([P(-14, 4, 10), P(-14, 18, 10), P(20, 18, 10)], 'flow');
+    s += pl([P(-14, 4, 10), P(-14, 42, 10), P(20, 42, 10)], 'flow');
+    s += pl([P(42, 18, 12), P(64, 18, 12), P(64, 18, 60)], 'flow');
+    s += pl([P(42, 42, 12), P(64, 42, 12), P(64, 18, 12)], 'flow');
+    s += `<text class="txt" x="14" y="190">PUMP SET · DUTY / STANDBY</text>`; return s; },
+
+  electrical() { OX = 96; OY = 112; let s = '';
+    for (const y of [-50, 0, 50]) s += ln(P(0, y, 40), P(0, y, 70), 'l thin');
+    s += box(-10, -60, 34, 20, 120, 6, false);
+    for (let y = -55; y <= 55; y += 10) s += ln(P(-10, y, 40), P(10, y, 40), 'l thin');
+    s += pl([P(0, -60, 41), P(0, 60, 41), P(0, 60, 0)], 'pulse');
+    s += box(-14, 60, 0, 28, 12, 44);
+    s += `<rect class="dot blink" x="${P(0, 72, 30)[0] - 2}" y="${P(0, 72, 30)[1] - 2}" width="4" height="4"/>`;
+    s += `<text class="txt" x="14" y="190">CABLE TRAY · LOD 300</text>`; return s; },
+
+  clash() { OX = 84; OY = 120; let s = '';
+    s += box(-72, -22, 0, 34, 30, 30);
+    { const c = P(-55, 8, 15); s += `<g transform="translate(${c[0]} ${c[1]})"><ellipse class="f" rx="9" ry="9" transform="skewY(-30)"/><g class="spin">${ln([-7, 0], [7, 0])}${ln([0, -7], [0, 7])}</g></g>`; }
+    s += box(-46, -8, 30, 112, 16, 12);
+    s += box(18, 8, 31, 12, 44, 9);
+    s += box(48, 8, 31, 12, 30, 9);
+    for (const [x, y] of [[16, 50], [46, 36]]) s += box(x, y, 26, 16, 16, 3, false);
+    s += pl([P(-40, 8, 36), P(62, 8, 36)], 'flow');
+    s += pl([P(24, 20, 35), P(24, 50, 35)], 'flow');
+    s += pl([P(54, 16, 35), P(54, 36, 35)], 'flow');
+    // fire extinguisher
+    s += `<path class="f s" d="M158,176 L158,138 Q158,128 167,128 Q176,128 176,138 L176,176 Z"/>`;
+    s += `<rect class="clashdot" x="158" y="146" width="18" height="12"/>`;
+    s += `<path class="l" d="M163,128 L163,121 L171,121 L171,128 M171,123 L182,118 M163,122 L156,116"/>`;
+    s += `<path class="l" d="M166,124 C150,124 146,140 152,160"/>`;
+    s += `<path class="l thick" d="M150,158 L154,166"/>`;
+    s += `<text class="txt" x="14" y="190">HVAC DUCTWORK &amp; FIRE PROTECTION</text>`; return s; },
+
+  bridge() { OX = 96; OY = 118; let s = '';
+    for (const x of [-48, 0, 48]) s += box(x - 4, -4, 0, 8, 8, 30);
+    s += `<g class="travel" style="--dx:${(120 * C).toFixed(1)}px;--dy:60px">${box(-80, -4, 36, 26, 8, 9)}</g>`;
+    s += box(-72, -7, 30, 144, 14, 6);
+    let z = []; for (let x = -72, i = 0; x <= 72; x += 18, i++) z.push(P(x, 7, i % 2 ? 56 : 36));
+    s += pl(z); s += ln(P(-54, 7, 56), P(54, 7, 56));
+    s += `<text class="txt" x="14" y="190">RAIL BRIDGE · STRUCTURAL MODEL</text>`; return s; },
+
+  house() { let s = '';
+    s += `<path class="refp" d="M20,38 H180 M20,122 H180"/>`;
+    s += `<g class="flexw">`;
+    s += `<path class="refp" d="M70,24 V150 M130,24 V150"/>`;
+    s += `<rect class="f" x="70" y="40" width="60" height="80"/>`;
+    s += `<rect class="glass" x="75" y="45" width="50" height="70"/>`;
+    s += `<path class="l" d="M100,45 V115"/>`;
+    s += `<path class="l thin dash" d="M75,45 L100,80 L75,115 M125,45 L100,80 L125,115"/>`;
+    s += `<rect class="f s" x="64" y="120" width="72" height="5"/>`;
+    s += `<path class="l thin" d="M70,142 H130 M70,138 V146 M130,138 V146 M67,145 L73,139 M127,145 L133,139"/>`;
+    s += `</g>`;
+    s += `<path class="refp c" d="M100,24 V150"/>`;
+    s += `<text class="txt dim a" text-anchor="middle" x="100" y="156">WIDTH = 900</text><text class="txt dim b" text-anchor="middle" x="100" y="156">WIDTH = 1350</text>`;
+    s += `<path class="l thin" d="M34,40 V120 M30,40 H38 M30,120 H38 M31,43 L37,37 M31,123 L37,117"/>`;
+    s += `<text class="txt dim" text-anchor="middle" transform="translate(28 80) rotate(-90)">HEIGHT = 1200</text>`;
+    s += `<g class="ftypes"><rect class="f" x="140" y="150" width="50" height="24"/><text class="txt" x="143" y="157" style="font-size:4.6px">FAMILY TYPES</text>`;
+    s += `<rect class="hl a" x="141" y="159" width="48" height="7"/><rect class="hl b" x="141" y="166" width="48" height="7"/>`;
+    s += `<text class="txt" x="143" y="164" style="font-size:4.6px">W900 × H1200</text><text class="txt" x="143" y="171" style="font-size:4.6px">W1350 × H1200</text></g>`;
+    s += `<text class="txt" x="14" y="176" style="font-size:5px">CASEMENT_WINDOW.RFA</text>`;
+    s += `<text class="txt" x="14" y="190">REVIT FAMILY</text>`; return s; },
+
+  family() { OX = 100; OY = 140; let s = '';
+    s += box(-26, -26, 0, 52, 52, 14);
+    s += `<g class="lift" style="--lift:-14px;animation-delay:-.3s">${box(-20, -20, 14, 40, 40, 30)}</g>`;
+    s += `<g class="lift" style="--lift:-28px;animation-delay:-.6s">${box(-26, -26, 44, 52, 52, 8)}</g>`;
+    s += ln(P(36, 26, 0), P(36, 26, 52), 'l hint');
+    s += `<text class="txt" x="${P(38, 26, 26)[0]}" y="${P(38, 26, 26)[1]}">H</text>`;
+    s += `<text class="txt" x="14" y="190">CIVIL 3D · OBJECTS → NEW LAYER</text>`; return s; },
+
+  dynamo() { let s = '';
+    const nodes = [[22, 50], [22, 110], [92, 80], [152, 50], [152, 120]];
+    const w = 34, h = 22;
+    const wire = (a, b, d) => { const [x1, y1] = [a[0] + w, a[1] + h / 2], [x2, y2] = [b[0], b[1] + h / 2], m = (x1 + x2) / 2;
+      return `<path class="l thin" d="M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}"/><path class="flow" style="animation-delay:${d}s" d="M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}"/>`; };
+    s += wire(nodes[0], nodes[2], 0) + wire(nodes[1], nodes[2], -.4) + wire(nodes[2], nodes[3], -.8) + wire(nodes[2], nodes[4], -1.1);
+    nodes.forEach((n, i) => { s += `<rect class="f${i === 2 ? ' s' : ''}" x="${n[0]}" y="${n[1]}" width="${w}" height="${h}"/><line class="l thin" x1="${n[0]}" y1="${n[1] + 7}" x2="${n[0] + w}" y2="${n[1] + 7}"/><rect class="dot blink" style="animation-delay:${i * .35}s" x="${n[0] + 3}" y="${n[1] + 2}" width="3" height="3"/>`; });
+    s += `<text class="txt" x="14" y="190">GRAPH · SELECT → FILTER → SET</text>`; return s; },
+
+  solar() { OX = 100; OY = 140; let s = '';
+    s += `<path class="l hint" d="M28,128 Q100,-6 172,128"/>`;
+    s += `<circle class="sun" r="7" style="offset-path:path('M28,128 Q100,-6 172,128')"/>`;
+    s += poly([P(-60, -60, 0), P(60, -60, 0), P(60, 60, 0), P(-60, 60, 0)], 'l hint');
+    const b = P(0, 0, 0);
+    s += `<g class="swing" style="transform-origin:${b[0]}px ${b[1]}px"><polygon class="fillflow" points="${b[0] - 10},${b[1]} ${b[0] + 10},${b[1]} ${b[0] + 6},${b[1] + 40} ${b[0] - 6},${b[1] + 40}" /></g>`;
+    s += box(-12, -12, 0, 24, 24, 46);
+    s += `<text class="txt" x="14" y="190">DAYLIGHT & SOLAR · TOWNHOUSE</text>`; return s; },
+
+  street() { OX = 100; OY = 108; let s = '';
+    s += poly([P(-80, -14, 0), P(80, -14, 0), P(80, 14, 0), P(-80, 14, 0)], 'f s');
+    s += ln(P(-80, -18, 0), P(80, -18, 0)); s += ln(P(-80, 18, 0), P(80, 18, 0));
+    s += `<polyline class="l" style="stroke-dasharray:8 8;animation:flow 1s linear infinite" points="${pts([P(-80, 0, 0), P(80, 0, 0)])}"/>`;
+    for (const x of [-60, -30, 0, 30, 60]) { const t = P(x, -30, 16); s += ln(P(x, -30, 0), P(x, -30, 14)) + `<circle class="f" cx="${t[0]}" cy="${t[1]}" r="6"/>`; }
+    s += `<g class="travel" style="--dx:${(110 * C).toFixed(1)}px;--dy:55px">${box(-70, -11, 0, 18, 9, 8)}</g>`;
+    s += `<text class="txt" x="14" y="190">CORRIDOR · CH 0+000 – 0+160</text>`; return s; },
+
+  training() { OX = 100; OY = 120; let s = '';
+    s += box(-4, -40, 30, 4, 80, 50);
+    const a = P(0, -8, 45), b = P(0, -8, 65), c = P(0, 10, 55);
+    s += `<polygon class="fillflow blink" style="opacity:1" points="${pts([a, b, c])}"/>`;
+    s += ln(P(-2, 0, 0), P(-2, 0, 30));
+    for (const [x, y] of [[40, -30], [40, 0], [40, 30], [66, -15], [66, 15]]) { const h = P(x, y, 18); s += ln(P(x, y, 0), P(x, y, 12)) + `<circle class="f" cx="${h[0]}" cy="${h[1]}" r="4"/>`; }
+    s += `<text class="txt" x="14" y="190">WORKSHOP · REVIT / NAVISWORKS</text>`; return s; },
+
+  plugins() { let s = '';
+    s += `<rect class="f" x="18" y="34" width="164" height="44"/><line class="l thin" x1="18" y1="46" x2="182" y2="46"/>`;
+    s += `<text class="txt" x="24" y="43">ADD-INS</text><text class="txt" x="70" y="43">MY TOOLS</text><line class="l" x1="68" y1="46" x2="112" y2="46" style="stroke-width:2"/>`;
+    [0, 1, 2, 3].forEach(i => { const x = 28 + i * 38; s += `<rect class="${i === 1 ? 'fillflow blink' : 'f s'}" ${i === 1 ? 'style="opacity:1"' : ''} x="${x}" y="52" width="20" height="18"/><rect class="l thin" x="${x}" y="52" width="20" height="18"/>`; });
+    s += `<polygon class="f" points="80,64 80,80 84,76 87,83 90,82 87,75 92,75"/>`;
+    OX = 100; OY = 150; let k = 0;
+    for (let x = -36; x <= 24; x += 20) for (let y = -16; y <= 4; y += 20) s += `<g class="appear" style="animation-delay:${(k++) * .25}s">${box(x, y, 0, 12, 12, 12)}</g>`;
+    s += `<text class="txt" x="14" y="190">REVIT ADD-IN</text>`; return s; },
+
+  batch() { let s = '';
+    for (let i = 3; i >= 0; i--) { const x = 34 + i * 8, y = 44 + i * 8;
+      const sheet = `<rect class="f" x="${x}" y="${y}" width="96" height="68"/><rect class="l thin" x="${x + 70}" y="${y + 50}" width="22" height="14"/><text class="txt" x="${x + 72}" y="${y + 60}">A-10${4 - i}</text><line class="l thin" x1="${x + 6}" y1="${y + 6}" x2="${x + 60}" y2="${y + 6}"/>`;
+      s += i === 0 ? `<g class="deal">${sheet}</g>` : sheet; }
+    s += `<line class="flow" x1="40" y1="140" x2="150" y2="140"/>`;
+    s += `<text class="txt" x="14" y="190">DUPLICATE SHEETS · PREFIX / SUFFIX</text>`; return s; },
+
+  civilauto() { OX = 100; OY = 112; let s = '';
+    const pts2 = []; for (let t = -70; t <= 70; t += 10) pts2.push(P(t, 22 * Math.sin(t / 26), 0));
+    s += pl(pts2, 'l thick'); s += pl(pts2, 'l hint');
+    let k = 0; for (let t = -60; t <= 60; t += 20) { const a = P(t, 22 * Math.sin(t / 26), 0), b = P(t, 22 * Math.sin(t / 26), 14);
+      s += `<g class="appear" style="animation-delay:${(k++) * .4}s">${ln(a, b)}<text class="txt" x="${b[0] - 8}" y="${b[1] - 3}">${String(k * 20).padStart(3, '0')}</text></g>`; }
+    s += `<rect class="f s" x="22" y="140" width="34" height="20"/><path class="flow" d="M56,150 C80,150 80,120 96,118"/>`;
+    s += `<text class="txt" x="14" y="190">CIVIL 3D · CHAINAGE BY SCRIPT</text>`; return s; },
+
+  quant() { OX = 76; OY = 140; let s = '';
+    s += box(-30, -10, 0, 20, 20, 40) + box(0, -10, 0, 44, 14, 10) + box(-30, 18, 0, 20, 20, 24);
+    [0, 1, 2, 3].forEach(i => { const y = 52 + i * 16;
+      s += `<rect class="${'f'}" x="130" y="${y}" width="56" height="16"/><rect class="fillflow appear" style="animation-delay:${i * .5}s" x="130" y="${y}" width="56" height="16"/>`;
+      s += `<text class="txt" x="134" y="${y + 11}">${['COL 4.2m³', 'BEAM 1.8m³', 'SLAB 12m²', 'WALL 9m²'][i]}</text>`; });
+    s += `<text class="txt" x="14" y="190">QUANTITY TAKE-OFF · NAVISWORKS</text>`; return s; },
+
+  argyle() { OX = 92; OY = 147; let s = '';
+    s += box(-36, -18, 0, 72, 28, 118);
+    for (let z = 16; z < 118; z += 13) { s += pl([P(-36, 10, z), P(36, 10, z), P(36, -18, z)], 'l thin');
+      for (let x = -30; x < 34; x += 9) s += ln(P(x, 10, z + 3), P(x + 5, 10, z + 3), 'l'); }
+    s += box(-14, 10, 12, 28, 12, 3, false);
+    s += box(-22, -4, 118, 44, 2, 11, false);
+    { const c = P(0, -3, 123); s += `<text class="txt" style="font-size:5.5px;font-weight:700" text-anchor="middle" x="${c[0] + 1}" y="${c[1] + 2}" transform="skewY(30) translate(0 ${(-c[0] * Math.tan(Math.PI / 6)).toFixed(1)})">HOTEL</text>`; }
+    s += ln(P(30, 14, 116), P(30, 14, 0), 'l thick');
+    for (let z = 16; z < 118; z += 26) s += pl([P(-4, 14, z + 6), P(30, 14, z)], 'l');
+    s += pl([P(30, 14, 112), P(30, 14, 0), P(30, 30, 0), P(44, 30, 0)], 'flow');
+    for (let z = 16; z < 118; z += 26) s += pl([P(-4, 14, z + 6), P(30, 14, z)], 'flow');
+    s += box(-62, 22, 0, 10, 8, 8);
+    s += ln(P(-30, 14, 0), P(-30, 14, 110), 'l');
+    s += pl([P(-52, 26, 4), P(-30, 26, 4), P(-30, 14, 4), P(-30, 14, 110)], 'flow rev');
+    s += ground(); s += `<text class="txt" x="14" y="190">DRAINAGE &amp; WATER FOR HOTEL</text>`; return s; },
+
+  kitchen() { OX = 92; OY = 140; let s = '';
+    s += box(-52, -14, 62, 100, 14, 24);
+    s += box(-52, -14, 0, 100, 26, 34) + box(-54, -16, 34, 104, 30, 3, false);
+    for (const x of [-27, -2, 23]) s += ln(P(x, 12, 0), P(x, 12, 34), 'l thin');
+    s += `<g class="pull" style="--dx:${(-14 * C).toFixed(1)}px;--dy:7px">${box(-50, 2, 20, 22, 10, 10, false)}</g>`;
+    s += box(50, -14, 0, 26, 26, 90);
+    s += `<text class="txt" x="14" y="190">KITCHEN CABINETRY</text>`; return s; },
+
+  frame() { OX = 100; OY = 150; let s = '';
+    const g = [-36, 0, 36];
+    for (const x of g) for (const y of g) s += ln(P(x, y, 0), P(x, y, 100), 'l thin');
+    for (let z = 20; z <= 100; z += 20) { for (const y of g) s += ln(P(-36, y, z), P(36, y, z)); for (const x of g) s += ln(P(x, -36, z), P(x, 36, z)); }
+    s += `<g class="rise" style="--rise:-80px">${poly([P(-36, -36, 20), P(36, -36, 20), P(36, 36, 20), P(-36, 36, 20)], 'fillflow')}</g>`;
+    s += `<text class="txt" x="14" y="190">5 STOREY · RC + STEEL FRAME</text>`; return s; },
+
+  deflect() { let s = '';
+    s += `<line class="l hint" x1="20" y1="150" x2="180" y2="150"/>`;
+    s += `<path class="l" d="M50,150 L50,80 L150,80 L150,150"/>`;
+    for (const x of [60, 80, 100, 120, 140]) s += `<path class="l thin" d="M${x},50 L${x},74 M${x - 3},69 L${x},74 L${x + 3},69"/>`;
+    s += `<line class="l thin" x1="56" y1="48" x2="144" y2="48"/>`;
+    s += `<path class="flow sag" style="stroke-dasharray:none" d="M50,150 C46,120 47,96 50,80 Q100,112 150,80 C153,96 154,120 150,150"/>`;
+    s += `<path class="fillflow sag" d="M50,80 Q100,140 150,80 Z"/>`;
+    s += `<text class="txt" x="14" y="190">DL1 · STATIC LINEAR · RSA</text>`; return s; },
+
+  rotate() { let s = '';
+    for (const v of [50, 100, 150]) s += `<line class="l hint" x1="${v}" y1="22" x2="${v}" y2="168"/><line class="l hint" x1="22" y1="${v - 5}" x2="178" y2="${v - 5}"/>`;
+    let k = 0; for (const y of [45, 95, 145]) for (const x of [50, 100, 150]) s += `<rect class="f s turn" style="animation-delay:${(k++) * .08}s" x="${x - 9}" y="${y - 9}" width="18" height="18"/>`;
+    s += `<text class="txt" x="14" y="190">ROTATE ELEMENTS · 45°</text>`; return s; },
+
+  siphon() { let s = '';
+    s += `<path class="l" d="M20,46 L180,46"/><path class="l hint" d="M20,40 L180,40"/>`;
+    const xs = [36, 76, 116, 156];
+    xs.forEach(x => { s += `<path class="f s" d="M${x - 6},46 L${x + 6},46 L${x + 3},54 L${x - 3},54 Z"/>`; s += `<path class="l" d="M${x},54 L${x},76"/>`; s += `<path class="flow" d="M${x},54 L${x},76"/>`; });
+    s += `<path class="l thick" d="M30,78 L172,78 L172,170"/>`;
+    s += `<path class="flow" d="M36,78 L172,78 L172,170"/>`;
+    s += `<path class="l hint" d="M150,170 L190,170"/>`;
+    s += `<text class="txt" x="14" y="190">ROOF SIPHONIC SCHEMATIC</text>`; return s; },
+
+  store() { OX = 100; OY = 118; let s = '';
+    s += poly([P(-78, -46, 0), P(70, -46, 0), P(70, 46, 0), P(-78, 46, 0)], 'l hint');
+    s += pl([P(-60, 30, 0), P(40, 30, 0), P(40, 62, 0), P(80, 62, 0)], 'l');
+    for (const x of [-40, -10, 20]) s += pl([P(x, -20, 0), P(x, 30, 0)], 'l thin');
+    s += pl([P(-60, 30, 0), P(40, 30, 0), P(40, 62, 0), P(80, 62, 0)], 'flow');
+    for (const x of [-40, -10, 20]) s += pl([P(x, -20, 0), P(x, 30, 0)], 'flow');
+    s += box(-66, -40, 0, 124, 66, 22);
+    s += box(20, -30, 22, 24, 16, 10);
+    s += pl([P(32, -14, 32), P(32, 26, 32), P(32, 26, 4)], 'flow rev');
+    s += `<text class="txt" x="14" y="190">DRAINAGE &amp; WATER FOR SUPERMARKET</text>`; return s; },
+};
+
+/* ---------- content (DRAFT = guessed, Hajar to confirm) ---------- */
+const CATS = { hyd: 'Hydraulic', elec: 'Electrical', mech: 'Mech & Fire', struc: 'Structure', arc: 'Architecture & Family', auto: 'Plugins & Automation' };
+const PROJECTS = [
+  { id: 'seafarers', no: '01', cat: 'hyd', title: 'Hydraulic: Seafarers', draw: 'seafarers',
+    meta: [['Year', '2023–24'], ['Location', '731–739 Flinders Street, Melbourne'], ['Discipline', 'Hydraulic services'], ['Deliverables', 'Shop drawings: drainage, water & gas, setout'], ['Scale', '1:100 · A1'], ['Software', 'Revit', 1]],
+    desc: ['Seafarers is a mixed-use development on the Yarra River in Melbourne’s Northbank, one of the city’s last riverfront sites, linking the CBD to Docklands. It brings together 114 residences, 270 hotel rooms, an 800-seat conference centre, restaurants, retail and Seafarers Rest, a 3,500 m² public waterfront park.', 'I modelled the hydraulic services and produced the shop drawings floor by floor: sanitary drainage, water and gas reticulation, and setout drawings that fix every penetration and fixture position for the site team.'],
+    figs: [['img/sea-3d.jpg', '3D view of hydraulic systems'], ['img/sea-l10-drain-1.jpg', 'Level 10 drainage · part 1'], ['img/sea-l10-drain-2.jpg', 'Level 10 drainage · part 2'], ['img/sea-l10-water-1.jpg', 'Level 10 water & gas · part 1'], ['img/sea-l11-water-2.jpg', 'Level 11 water & gas · part 2'], ['img/sea-l9-setout.jpg', 'Level 9 setout · part 2'], ['img/sea-l14-setout.jpg', 'Level 14 setout · part 1']] },
+  { id: 'docklands', no: '02', cat: 'hyd', title: 'Hydraulic: Home Docklands', draw: 'docklands',
+    meta: [['Year', '2022'], ['Location', '685 La Trobe Street, Docklands, Melbourne'], ['Discipline', 'Hydraulic services'], ['Scope', 'Water & gas, drainage, typical apartment 3D sections'], ['Software', 'Revit', 1]],
+    desc: ['Two residential towers of 31 and 30 storeys next to Marvel Stadium, with 676 apartments, hotel-style amenities and a 5-star Green Star target.', 'I modelled the hydraulic services for the towers, including water and gas and roof drainage, and produced 3D sections of the typical apartment so the risers and branches could be checked floor by floor.'],
+    figs: [['img/docklands-tower.jpg', '3D view of tower hydraulic services'], ['img/docklands-apt.jpg', 'Typical apartment 3D section, water & gas and roof drainage plans'], ['img/docklands-sheet.jpg', 'Project sheet']] },
+  { id: 'adina', no: '03', cat: 'hyd', title: 'Hydraulic: Adina Hobart', draw: 'argyle',
+    meta: [['Year', '2025'], ['Location', '36 Argyle Street, Hobart'], ['Discipline', 'Hydraulic services'], ['Stage', 'Tender → construction issue'], ['Scope', 'Sanitary & stormwater drainage, water services, schematic, 3D isometric'], ['Scale', '1:100 · A1'], ['Software', 'Revit', 1]],
+    desc: ['A hotel development at 36 Argyle Street in central Hobart that I carried from tender through to construction issue.', 'I produced the full hydraulic drawing set: sanitary and stormwater drainage layouts from ground floor to level 4, water services layouts for every level, the water services schematic and the 3D drainage isometric, and kept them updated through each revision of the architecture.'],
+    figs: [['img/adina-iso.jpg', 'H700 · 3D isometric · sanitary & stormwater drainage'], ['img/adina-schematic.jpg', 'H600 · water services schematic'], ['img/adina-gf-drain.jpg', 'H300 · ground floor sanitary & stormwater drainage'], ['img/adina-l1-drain.jpg', 'H301 · level 01 sanitary & stormwater drainage'], ['img/adina-l4-drain.jpg', 'H304 · level 04 sanitary & stormwater drainage'], ['img/adina-l1-water.jpg', 'H401 · level 01 water services'], ['img/adina-l4-water.jpg', 'H404 · level 04 water services']] },
+  { id: 'coles', no: '04', cat: 'hyd', title: 'Hydraulic: Coles Preston', draw: 'store',
+    meta: [['Year', '2026'], ['Location', 'Store No. 5844, 30 St Georges Rd, Preston VIC'], ['Discipline', 'Hydraulic services'], ['Stage', 'Construction issue'], ['Scope', 'Sewer & water layouts, click & collect, plant room, condenser deck, Liquorland'], ['Scale', '1:100'], ['Software', 'Revit', 1]],
+    desc: ['A Coles supermarket refurbishment in Preston, with a new click & collect area, plant room, condenser deck and an adjoining Liquorland store.', 'I modelled the hydraulic services and produced the construction issue set: ground floor sewer and water layouts across the selling floor, coolrooms, bakery and deli, plus detailed layouts for the basement click & collect, plant room, condenser deck and Liquorland.'],
+    figs: [['img/coles-3d.jpg', '3D view of hydraulic services model'], ['img/coles-gf-sewer.jpg', 'H-R-300 · ground floor sewer layout'], ['img/coles-gf-water.jpg', 'H-R-400 · ground floor water layout'], ['img/coles-sewer-details.jpg', 'H-R-301 · click & collect, plant room, condenser deck, Liquorland · sewer'], ['img/coles-water-details.jpg', 'H-R-401 · click & collect, plant room, condenser deck, Liquorland · water']] },
+  { id: 'cuab', no: '05', cat: 'elec', title: 'Electrical: Central Utilities & Admin Building', draw: 'electrical',
+    meta: [['Year', '2022'], ['Discipline', 'Electrical · cable tray & trunking'], ['Level of detail', 'LOD 300'], ['Scope', 'Trunking system, custom tee & bend fitting families'], ['Software', 'Revit', 1]],
+    desc: ['Cable tray and trunking system for a central utilities and administration building, modelled to LOD 300.', 'I also built the tray fitting families, a horizontal tee and a horizontal bend, with parameters for tray width, length and bend radius so they adapt to every run.'],
+    figs: [['img/elec-trunking.jpg', 'All-levels trunking system, enlarged detail and first floor plan'], ['img/elec-fittings.jpg', 'Fitting families · tee & bend']] },
+  { id: 'frame', no: '06', cat: 'struc', title: 'Structure: 5-Storey Building', draw: 'frame',
+    meta: [['Year', '2021'], ['Discipline', 'Structure'], ['Level of detail', 'LOD 300'], ['Scope', 'Steel framing, RC structure, connections, rebar, graphical column schedule'], ['Software', 'Revit']],
+    desc: ['A structural project modelling the key elements of a five-storey building: steel framing, reinforced concrete, steel connections and rebar detailing.', 'I also set up a graphical column schedule, which shows every column’s size and level in one sheet.'],
+    figs: [['img/frame-3d.jpg', 'Structural model'], ['img/frame-plan.jpg', 'Structural plan'], ['img/frame-section.jpg', 'West section'], ['img/frame-brace.jpg', 'Brace connection detail'], ['img/frame-footing.jpg', 'Footing detail']] },
+  { id: 'museum', no: '07', cat: 'mech', title: 'Mech & Fire: Museum', draw: 'clash',
+    meta: [['Year', '2024'], ['Discipline', 'Mechanical (HVAC) + fire protection'], ['Level of detail', 'LOD 300'], ['Software', 'Revit', 1]],
+    desc: ['HVAC ductwork, fan coil units and the firefighting system for a museum, modelled to LOD 300 and coordinated level by level so ducts and fire mains share the ceiling space without clashes.'],
+    figs: [['img/museum-hero.jpg', '3D view of HVAC & firefighting system'], ['img/museum-3d2.jpg', 'Level 1 services, top view'], ['img/museum-iso.jpg', 'Level 1 services, isometric'], ['img/museum-plans.jpg', 'HVAC and firefighting floor plans']] },
+  { id: 'kitchen', no: '08', cat: 'arc', title: 'Kitchen Cabinet', draw: 'kitchen',
+    meta: [['Discipline', 'Architecture · joinery'], ['Projects', 'Kitchen & laundry fit-out; Golden Kitchen'], ['Stage', 'For construction · design proposal'], ['Scope', 'Plans, elevations, sections, 3D views, renders, fittings schedule'], ['Software', 'Revit 2026', 1]],
+    desc: ['Construction drawings for a full kitchen and laundry fit-out: plans, sections and 3D views of every cabinet, with pull-out trays, tall pantry baskets, concealed LED lighting, socket positions and ventilation panels all dimensioned for the joiner.', 'Golden Kitchen is a dry and wet kitchen design modelled in Revit 2026. The dry kitchen has an arched display wall with floating oak shelves, a glass display cabinet with reeded doors and an island table; the wet kitchen has a sink and hob run with a dish rack, tall pantry and store. The drawings cover the layout plan, six annotated cabinet elevations with finishes (oak veneer, cream and taupe lacquer, travertine backsplash, quartz worktop) and 3D proposal views.'],
+    figs: [['img/kitchen-3d.jpg', 'KC plan, 3D plan and render'], ['img/kitchen-section.jpg', 'KC 1 and island sections with fittings'], ['img/kitchen-render.jpg', 'Laundry cabinet render and sections'], ['img/siarah-3d01.jpg', 'Golden Kitchen · dry kitchen overall'], ['img/siarah-display.jpg', 'Golden Kitchen · arched display wall'], ['img/siarah-sink.jpg', 'Golden Kitchen · dry kitchen sink corner'], ['img/siarah-3d02.jpg', 'Golden Kitchen · display wall proposal'], ['img/siarah-3d03.jpg', 'Golden Kitchen · sink corner and glass cabinet'], ['img/siarah-3d04.jpg', 'Golden Kitchen · wet kitchen'], ['img/siarah-plan.jpg', 'Golden Kitchen · kitchen layout plan'], ['img/siarah-e03.jpg', 'Elev 03 · glass display cabinet'], ['img/siarah-e01.jpg', 'Elev 01 · dry kitchen sink wall'], ['img/siarah-e02.jpg', 'Elev 02 · dry kitchen hob wall'], ['img/siarah-e04.jpg', 'Elev 04 · dry kitchen display wall'], ['img/siarah-e05.jpg', 'Elev 05 · wet kitchen sink and hob wall'], ['img/siarah-e06.jpg', 'Elev 06 · wet kitchen west wall']] },
+  { id: 'schematic', no: '09', cat: 'hyd', title: 'Schematic', draw: 'siphon',
+    meta: [['Project', 'Home Docklands, Melbourne'], ['Year', '2022–24'], ['Discipline', 'Hydraulic · roof drainage'], ['System', 'Siphonic roof drainage, Tower 1 & Tower 2 terraces'], ['Software', 'Geberit ProPlanner']],
+    desc: ['Siphonic roof drainage schematics for the terraces of both Home Docklands towers, designed in Geberit ProPlanner. Each schematic sizes every pipe run level by level, from the terrace outlets down the stack.', 'It was my first time using ProPlanner, and I picked it up quickly on a live project.'],
+    figs: [['img/schematic-t1.jpg', 'Tower 1 terrace siphonic schematic'], ['img/schematic-t2.jpg', 'Tower 2 terraces siphonic schematic']] },
+  { id: 'roof', no: '10', cat: 'arc', title: 'Revit Family', draw: 'house',
+    meta: [['Discipline', 'Revit content'], ['Scope', 'Roof tile & ridge families, prefabrication families'], ['Software', 'Revit']],
+    desc: ['Parametric Revit families built for real projects. For a pavilion roof, terracotta tile and hip and ridge shingle families with width, length and radius parameters model the roof covering as real components.', 'For Home Docklands, prefabrication families for the floor waste fire collar, type A balcony outlet and island bench cast-ins, detailed for factory prefabrication shop drawings.'],
+    figs: [['img/roof-family.jpg', 'Roof assembly and tile family parameters'], ['img/revit-prefab.jpg', 'Prefabrication families · fire collar, balcony outlet, cast-ins']] },
+  { id: 'plugins', no: '11', cat: 'auto', title: 'Plugins', draw: 'plugins',
+    meta: [['Plugins', 'SitiSpace Revit add-in: Add Penetration, Create Group, Multiple Group, Multiple CAD Link'], ['Platform', 'Revit 2025'], ['Scripts', 'Dynamo for Revit and Civil 3D'], ['Examples', 'Duplicating sheets, rotating elements, Civil 3D new layer']],
+    desc: ['SitiSpace is my own Revit add-in, with its own tab on the ribbon. It groups the tools I built for the tasks I repeat most on hydraulic projects: placing penetrations, placing groups in bulk and linking many CAD files at once.', 'Alongside it, my Dynamo scripts duplicate drawings in bulk with a prefix or suffix before they go on new sheets, rotate any number of elements to a set angle in one step, and move Civil 3D objects onto a new layer in one run instead of four manual steps.'],
+    figs: [['ribbon', 'SitiSpace tab in Revit 2025 · click a tool to see what it does'], ['img/dyn-sheets.jpg', 'Script #1 · duplicating sheets'], ['img/dyn-rotate.jpg', 'Script #2 · rotating elements'], ['img/dyn-layer.jpg', 'Script #3 · Civil 3D new layer']] },
+];
+const TUTS = [
+  ['Dynamo for repetitive work in Civil 3D', 'Dynamo · Civil 3D', 'https://youtu.be/DNinzmKmATk'],
+  ['Lighting & solar analysis with Revit and Insight', 'Revit · Insight', 'https://youtu.be/5yc4HSY2kr0'],
+  ['Automate repetitive work in Revit using Dynamo', 'Revit · Dynamo', 'https://www.youtube.com/live/6z8meQJpgUE'],
+  ['A quick guide to building a city street in Civil 3D', 'Civil 3D', 'https://www.youtube.com/live/RBqqiRCz-TM'],
+  ['Managing project cost & budget with Autodesk Build', 'Autodesk Build', 'https://www.youtube.com/live/4YOM8dhs3Co'],
+  ['Navisworks clash checking & viewing in Revit', 'Navisworks · Revit', 'https://youtu.be/VPkYWNEXPd8'],
+  ['Tips for a Revit collaboration workflow', 'Revit', 'https://youtu.be/ECoqM0PJrLE'],
+];
+
+/* ---------- SitiSpace ribbon replica ---------- */
+const RV_ICONS = {
+  pen: `<svg viewBox="0 0 32 32"><rect x="2" y="11" width="28" height="10" fill="#9aa0a6"/><rect x="11" y="2" width="10" height="28" fill="#9aa0a6"/><rect x="13" y="1" width="6" height="30" fill="#2f6fb5"/><rect x="12" y="11" width="8" height="10" fill="none" stroke="#c0392b" stroke-width="1.5"/></svg>`,
+  grp: `<svg viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" fill="none" stroke="#2f6fb5" stroke-width="1.4" stroke-dasharray="2.5 2"/><rect x="8" y="9" width="7" height="7" fill="#3aa856"/><rect x="17" y="16" width="7" height="7" fill="#2f6fb5"/></svg>`,
+  mgrp: `<svg viewBox="0 0 32 32">${[[3,3],[17,3],[3,17],[17,17]].map(([x,y])=>`<rect x="${x}" y="${y}" width="12" height="12" fill="#d9d9d9" stroke="#e08a2e" stroke-width="1.4"/><rect x="${x+3}" y="${y+3}" width="6" height="6" fill="#2f6fb5"/>`).join('')}</svg>`,
+  cad: `<svg viewBox="0 0 32 32">${[[9,3,'#2f6fb5'],[6,8,'#c0392b'],[3,13,'#2f6fb5']].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="20" height="15" fill="#fff" stroke="${c}" stroke-width="1.4"/><line x1="${x}" y1="${y+4}" x2="${x+20}" y2="${y+4}" stroke="${c}" stroke-width="1.2"/>`).join('')}</svg>`,
+};
+const RV_TOOLS = [
+  { id: 'pen', panel: 'Penetrations', name: 'Add Penetration', drop: true, text: 'Places penetration sleeves where pipes pass through walls and floors, sized and tagged from the pipe, so penetration plans for every level come straight from the model.' },
+  { id: 'grp', panel: 'Group Placement', name: 'Create Group', text: 'Creates a model group from the selected fixtures and pipework in one step, ready to repeat across typical apartments.' },
+  { id: 'mgrp', panel: 'Group Placement', name: 'Multiple Group', text: 'Places a group at many locations at once instead of copying it room by room, which speeds up typical-floor setups.' },
+  { id: 'cad', panel: 'CAD Links', name: 'Multiple CAD Link', text: 'Links many DWG files into the model in one go, each on the right level and position, instead of linking them one at a time.' },
+];
+function ribbonHTML() {
+  const tabs = ['Add-Ins', 'pyRevit', 'MCP', 'SitiSpace', 'Modify'].map(t => `<span class="${t === 'SitiSpace' ? 'on' : ''}">${t}</span>`).join('');
+  const panels = [...new Set(RV_TOOLS.map(t => t.panel))].map(pn => `<div class="rvpanel"><div class="rvbtns">${RV_TOOLS.filter(t => t.panel === pn).map(t =>
+    `<button type="button" class="rvb" data-rv="${t.id}" aria-pressed="false">${RV_ICONS[t.id]}<span>${t.name.replace(' ', '<br>')}${t.drop ? ' ▾' : ''}</span></button>`).join('')}</div><div class="rvtitle">${pn}</div></div>`).join('');
+  return `<div class="rv" role="group" aria-label="SitiSpace ribbon tab"><div class="rvtabs">${tabs}</div><div class="rvpanels">${panels}</div></div><div class="rvinfo" aria-live="polite"></div>`;
+}
+function wireRibbon(root) {
+  const info = root.querySelector('.rvinfo');
+  const show = id => { const t = RV_TOOLS.find(x => x.id === id);
+    root.querySelectorAll('.rvb').forEach(b => b.setAttribute('aria-pressed', b.dataset.rv === id));
+    info.innerHTML = `<div class="ic">${RV_ICONS[id]}</div><div><div class="pn">SitiSpace · ${t.panel}</div><h3>${t.name}</h3><p>${t.text}${DRAFT}</p></div>`; };
+  root.querySelectorAll('.rvb').forEach(b => b.addEventListener('click', () => show(b.dataset.rv)));
+  show('pen');
+}
+
+/* ---------- render grid ---------- */
+const grid = document.getElementById('grid');
+grid.innerHTML = PROJECTS.map(p => `
+  <a class="tile" href="#${p.id}" data-cat="${p.cat}">
+    <div class="frame">${svg(DRAW[p.draw](), p.title)}</div>
+    <div class="cap"><span>${p.no}</span><span class="t">${p.title}</span></div>
+  </a>`).join('');
+
+const filters = document.getElementById('work');
+filters.innerHTML = [['all', 'All'], ...Object.entries(CATS)].map(([k, v]) =>
+  `<button type="button" data-f="${k}" aria-pressed="${k === 'all'}">${v}</button>`).join('');
+filters.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  grid.querySelectorAll('.tile').forEach(t => t.classList.toggle('dim', b.dataset.f !== 'all' && t.dataset.cat !== b.dataset.f));
+});
+
+document.getElementById('tuts').innerHTML = TUTS.map((t, i) =>
+  `<li><a href="${t[2]}" target="_blank" rel="noopener"><span class="n">V-${String(i + 1).padStart(2, '0')}</span><span class="tt">${t[0]}</span><span class="sw">${t[1]}</span></a></li>`).join('');
+
+document.getElementById('copy').addEventListener('click', async e => {
+  const btn = e.currentTarget, txt = document.getElementById('email').textContent;
+  try { await navigator.clipboard.writeText(txt); btn.textContent = 'Copied'; }
+  catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('email')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected, press Ctrl+C'; }
+  setTimeout(() => btn.textContent = 'Copy email', 2200);
+});
+
+/* ---------- project sheet ---------- */
+const sheet = document.getElementById('sheet');
+const DRAFT = '<span class="draft" title="Guessed from your current site. Please confirm.">Draft</span>';
+let lastTile = null;
+function openSheet(id) {
+  const i = PROJECTS.findIndex(p => p.id === id); if (i < 0) { closeSheet(false); return; }
+  const p = PROJECTS[i];
+  document.getElementById('sheet-no').textContent = `${p.no} · ${CATS[p.cat]}`;
+  document.getElementById('sheet-title').textContent = p.title;
+  const word = `<span>${p.title} •</span>`;
+  document.getElementById('marq').innerHTML = word.repeat(6) + word.repeat(6);
+  const hero = document.getElementById('hero'), f0 = p.figs[0];
+  if (f0 && f0[0] === 'ribbon') { hero.className = 'hero photo'; hero.innerHTML = ribbonHTML() + `<div class="cap2">${f0[1]}</div>`; wireRibbon(hero); }
+  else if (f0 && f0[0]) { hero.className = 'hero photo'; hero.innerHTML = `<img class="zoomable" tabindex="0" src="${f0[0]}" alt="${f0[1]}"><div class="cap2">${f0[1]}</div>`; }
+  else { hero.className = 'hero'; hero.innerHTML = svg(DRAW[p.draw](), p.title); }
+  document.getElementById('tb').innerHTML = p.meta.map(m => `<tr><th>${m[0]}</th><td>${m[1]}${m[2] ? DRAFT : ''}</td></tr>`).join('');
+  document.getElementById('desc').innerHTML = p.desc.map((d, k) => `<p>${d}${k === 0 && p.draftDesc ? DRAFT : ''}</p>`).join('');
+  const rest = f0 && f0[0] ? p.figs.slice(1) : p.figs;
+  document.getElementById('figlabel').hidden = !rest.length;
+  document.getElementById('slots').innerHTML = rest.map((f, k) => f[0]
+    ? `<figure class="${rest.length % 2 === 1 && k === rest.length - 1 ? 'wide' : ''}"><img class="zoomable" tabindex="0" src="${f[0]}" alt="${f[1]}" loading="lazy"><figcaption>${f[1]}</figcaption></figure>`
+    : `<div class="slot"><span class="fn">Image to add</span><span class="why">${f[1]}</span></div>`).join('');
+  const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length], next = PROJECTS[(i + 1) % PROJECTS.length];
+  const pb = document.getElementById('prev'), nb = document.getElementById('next');
+  pb.textContent = `← ${prev.no} ${prev.title}`; pb.onclick = () => location.hash = prev.id;
+  nb.textContent = `${next.no} ${next.title} →`; nb.onclick = () => location.hash = next.id;
+  sheet.hidden = false; sheet.scrollTop = 0; document.body.style.overflow = 'hidden';
+  document.getElementById('close').focus({ preventScroll: true });
+}
+function closeSheet(clear = true) {
+  if (sheet.hidden) return;
+  sheet.hidden = true; document.body.style.overflow = '';
+  if (clear) history.replaceState(null, '', location.pathname + location.search);
+  if (lastTile) lastTile.focus({ preventScroll: true });
+}
+grid.addEventListener('click', e => { lastTile = e.target.closest('.tile'); });
+document.getElementById('close').addEventListener('click', () => { location.hash = 'work'; });
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!lb.hidden) { closeLb(); return; }
+  if (!sheet.hidden) location.hash = 'work';
+});
+
+/* ---------- zoomable image viewer ---------- */
+const lb = document.getElementById('lb'), stage = document.getElementById('lbstage'), lbimg = document.getElementById('lbimg');
+let z = { s: 1, x: 0, y: 0, fit: 1 }, lbFrom = null;
+const applyZ = () => { lbimg.style.transform = `translate(${z.x}px, ${z.y}px) scale(${z.s})`; };
+function fitZ() {
+  const W = stage.clientWidth, H = stage.clientHeight, w = lbimg.naturalWidth || 1, h = lbimg.naturalHeight || 1;
+  z.fit = Math.min(W / w, H / h) * 0.96; z.s = z.fit; z.x = (W - w * z.s) / 2; z.y = (H - h * z.s) / 2; applyZ();
+}
+function zoomAt(f, cx, cy) {
+  const ns = Math.min(Math.max(z.s * f, z.fit * 0.5), z.fit * 12);
+  z.x = cx - (cx - z.x) * (ns / z.s); z.y = cy - (cy - z.y) * (ns / z.s); z.s = ns; applyZ();
+}
+function openLb(src, cap, from) {
+  lbFrom = from; lbimg.src = src; lbimg.alt = cap; document.getElementById('lbcap').textContent = cap;
+  lb.hidden = false; lbimg.onload = fitZ; if (lbimg.complete) fitZ();
+  document.getElementById('lbclose').focus({ preventScroll: true });
+}
+function closeLb() { lb.hidden = true; lbimg.removeAttribute('src'); if (lbFrom) lbFrom.focus({ preventScroll: true }); }
+document.getElementById('lbclose').onclick = closeLb;
+document.getElementById('lbfit').onclick = fitZ;
+const mid = () => [stage.clientWidth / 2, stage.clientHeight / 2];
+document.getElementById('lbin').onclick = () => zoomAt(1.5, ...mid());
+document.getElementById('lbout').onclick = () => zoomAt(1 / 1.5, ...mid());
+stage.addEventListener('wheel', e => { e.preventDefault(); const r = stage.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+stage.addEventListener('dblclick', e => { const r = stage.getBoundingClientRect(); zoomAt(2, e.clientX - r.left, e.clientY - r.top); });
+const ptrs = new Map(); let pinch = 0;
+stage.addEventListener('pointerdown', e => { stage.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); stage.classList.add('drag'); });
+stage.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) return;
+  const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 1) { z.x += e.clientX - prev[0]; z.y += e.clientY - prev[1]; applyZ(); }
+  else if (ptrs.size === 2) {
+    const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = stage.getBoundingClientRect();
+    if (pinch) zoomAt(d / pinch, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); pinch = d;
+  }
+});
+const endPtr = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = 0; if (!ptrs.size) stage.classList.remove('drag'); };
+stage.addEventListener('pointerup', endPtr); stage.addEventListener('pointercancel', endPtr);
+addEventListener('resize', () => { if (!lb.hidden) fitZ(); });
+sheet.addEventListener('click', e => { const im = e.target.closest('img.zoomable'); if (im) openLb(im.getAttribute('src'), im.alt, im); });
+sheet.addEventListener('keydown', e => { const im = e.target.closest('img.zoomable'); if (im && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLb(im.getAttribute('src'), im.alt, im); } });
+function route() {
+  const h = location.hash.slice(1);
+  if (PROJECTS.some(p => p.id === h)) openSheet(h); else closeSheet(false);
+}
+addEventListener('hashchange', route); route();
+</script>
