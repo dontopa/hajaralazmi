@@ -225,6 +225,9 @@ table.tb tr { border-top: 1px solid var(--hair); }
 .rv button.rvb:hover, .rv button.rvb[aria-pressed="true"] { background: var(--rv-hot); border-color: var(--rv-hotline); }
 .rv button.rvb:focus-visible { outline: 2px solid var(--rv-hotline); outline-offset: 1px; }
 .rv button.rvb svg { width: 34px; height: 34px; }
+.rv .rvsm { display: flex; flex-direction: column; gap: 1px; }
+.rv button.rvb.rvs { flex-direction: row; width: auto; gap: 6px; padding: 3px 8px 3px 4px; text-align: left; }
+.rv button.rvb.rvs svg { width: 16px; height: 16px; }
 .rv .rvtitle { text-align: center; color: var(--rv-muted); padding: 5px 4px 4px; border-top: 1px solid var(--rv-line); margin-top: 4px; white-space: nowrap; }
 .rvinfo { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: start; border: 1px solid var(--hair); border-top: 0; padding: 16px; background: var(--bg); }
 .rvinfo .ic { width: 56px; height: 56px; background: #fbfbfb; border: 1px solid var(--hair); display: grid; place-items: center; }
@@ -586,6 +589,18 @@ const DRAW = {
     s += pl([P(-52, 26, 4), P(-30, 26, 4), P(-30, 14, 4), P(-30, 14, 110)], 'flow rev');
     s += ground(); s += `<text class="txt" x="14" y="190">DRAINAGE &amp; WATER FOR HOTEL</text>`; return s; },
 
+  hotelelec() { OX = 96; OY = 150; let s = '';
+    s += box(-46, -30, 0, 92, 60, 4, false);
+    s += box(30, 18, 4, 8, 8, 40, false);
+    s += box(-46, 26, 4, 70, 4, 30, false);
+    for (const x of [-36, -20, -4, 12]) s += box(x, 25, 14, 4, 1, 3, false);
+    s += box(-40, -6, 30, 76, 10, 2, false);
+    s += pl([P(-40, -1, 32), P(34, -1, 32), P(34, 22, 32), P(34, 22, 44)], 'pulse');
+    s += `<g class="lift" style="--lift:-14px">` + box(-46, -30, 44, 92, 60, 3, false);
+    for (const [x, y] of [[-32, -20], [-12, -20], [8, -20], [28, -20], [-32, 14], [-12, 14], [8, 14]]) {
+      const c = P(x, y, 44); s += `<rect class="dot blink" x="${c[0] - 2}" y="${c[1] - 1}" width="4" height="4"/>`; }
+    s += box(31, 19, 44, 6, 6, 3, false) + `</g>`;
+    s += ground(); s += `<text class="txt" x="14" y="190">LIGHTING · POWER · PENETRATIONS</text>`; return s; },
   bungalow() { OX = 92; OY = 140; let s = '';
     s += box(-40, -24, 0, 70, 48, 28);
     for (const x of [-30, -12, 6]) s += poly([P(x, 24, 8), P(x + 10, 24, 8), P(x + 10, 24, 20), P(x, 24, 20)], 'glass');
@@ -664,7 +679,7 @@ const PROJECTS = [
   { id: 'hotel', no: '03', cat: 'hyd', title: 'Hydraulic: Hotel, Hobart', draw: 'hotel',
     meta: [['Year', '2025'], ['Location', 'Hobart, Australia'], ['Discipline', 'Hydraulic services'], ['Stage', 'Tender → construction issue'], ['Scope', 'Sanitary & stormwater drainage, water services, schematic, 3D isometric'], ['Software', 'Revit']],
     desc: ['A hotel development in central Hobart that I carried from tender through to construction issue.', 'I produced the hydraulic drawing set: sanitary and stormwater drainage layouts, water services layouts for every level, the water services schematic and the 3D drainage isometric, and kept them updated through each revision of the architecture. Shown here: the 3D isometric and excerpts of the schematic and a typical floor.'],
-    figs: [['img/hotel-iso.jpg', '3D isometric · sanitary & stormwater drainage'], ['img/hotel-schematic.jpg', 'Water services schematic · levels 1 to 4 with hot water plant'], ['img/hotel-incoming.jpg', 'Excerpt · incoming cold water service, ground to mezzanine'], ['img/hotel-drain.jpg', 'Excerpt · level 01 sanitary & stormwater drainage']] },
+    figs: [['img/hotel-iso.jpg', '3D isometric · sanitary & stormwater drainage'], ['img/hotel-schematic.jpg', 'Water services schematic · levels 1 to 4 with hot water plant'], ['img/hotel-l4-water.jpg', 'Excerpt · level 04 water services, hot and cold water to hotel rooms'], ['img/hotel-drain.jpg', 'Excerpt · level 01 sanitary & stormwater drainage']] },
   { id: 'supermarket', no: '04', cat: 'hyd', title: 'Hydraulic: Supermarket, Melbourne', draw: 'store',
     meta: [['Year', '2026'], ['Location', 'Melbourne, Australia'], ['Discipline', 'Hydraulic services'], ['Stage', 'Construction issue'], ['Scope', 'Sewer & water layouts, click & collect, plant room, condenser deck'], ['Software', 'Revit']],
     desc: ['A supermarket refurbishment with a new click & collect area, plant room, condenser deck and an adjoining retail tenancy.', 'I modelled the hydraulic services and produced the construction issue set: sewer and water layouts across the selling floor, coolrooms, bakery and deli, plus detailed layouts for the click & collect area, plant room and condenser deck. Shown here: the 3D model and excerpts of the sewer and water layouts.'],
@@ -673,34 +688,38 @@ const PROJECTS = [
     meta: [['Year', '2022'], ['Discipline', 'Electrical · cable tray & trunking'], ['Level of detail', 'LOD 300'], ['Scope', 'Trunking system, custom tee & bend fitting families'], ['Software', 'Revit', 1]],
     desc: ['Cable tray and trunking system for a central utilities and administration building, modelled to LOD 300.', 'I also built the tray fitting families, a horizontal tee and a horizontal bend, with parameters for tray width, length and bend radius so they adapt to every run.'],
     figs: [['img/elec-trunking.jpg', 'All-levels trunking system, enlarged detail and first floor plan'], ['img/elec-fittings.jpg', 'Fitting families · tee & bend']] },
-  { id: 'frame', no: '06', cat: 'struc', title: 'Structure: 5-Storey Building', draw: 'frame',
+  { id: 'hotelelec', no: '06', cat: 'elec', title: 'Electrical: Hotel, Melbourne', draw: 'hotelelec',
+    meta: [['Year', '2026'], ['Location', 'Melbourne, Australia'], ['Type', 'Hotel · ground floor lobby, café and back of house, four guest floors'], ['Role', 'Electrical BIM modelling and documentation'], ['Stage', 'For approval / issued for construction'], ['Scope', 'Lighting, power & communications, cable tray and penetration layouts'], ['Software', 'Revit']],
+    desc: ['A new hotel in Melbourne with a curved plan wrapping a landscaped courtyard: a ground floor with lobby, café, business lounge and back-of-house areas, and four floors of guest rooms above.', 'I modelled the electrical services and produced the drawing set: lighting layouts with emergency and exit lighting, power and communications layouts with outlets, data, AV and the main cable tray route, and penetration setout drawings that size and locate every floor penetration for power and comms risers. Shown here: excerpts of each.'],
+    figs: [['img/elec-light.jpg', 'Excerpt · ground floor lighting layout'], ['img/elec-power.jpg', 'Excerpt · ground floor power & communications, cable tray route'], ['img/elec-pen-typ.jpg', 'Excerpt · typical guest floor penetration setout, power and comms riser'], ['img/elec-pen-gf.jpg', 'Excerpt · ground floor penetration setout']] },
+  { id: 'frame', no: '07', cat: 'struc', title: 'Structure: 5-Storey Building', draw: 'frame',
     meta: [['Year', '2021'], ['Discipline', 'Structure'], ['Level of detail', 'LOD 300'], ['Scope', 'Steel framing, RC structure, connections, rebar, graphical column schedule'], ['Software', 'Revit']],
     desc: ['A structural project modelling the key elements of a five-storey building: steel framing, reinforced concrete, steel connections and rebar detailing.', 'I also set up a graphical column schedule, which shows every column’s size and level in one sheet.'],
     figs: [['img/frame-3d.jpg', 'Structural model'], ['img/frame-plan.jpg', 'Structural plan'], ['img/frame-section.jpg', 'West section'], ['img/frame-brace.jpg', 'Brace connection detail'], ['img/frame-footing.jpg', 'Footing detail']] },
-  { id: 'museum', no: '07', cat: 'mech', title: 'Mech & Fire: Museum', draw: 'clash',
+  { id: 'museum', no: '08', cat: 'mech', title: 'Mech & Fire: Museum', draw: 'clash',
     meta: [['Year', '2024'], ['Discipline', 'Mechanical (HVAC) + fire protection'], ['Level of detail', 'LOD 300'], ['Software', 'Revit', 1]],
     desc: ['HVAC ductwork, fan coil units and the firefighting system for a museum, modelled to LOD 300 and coordinated level by level so ducts and fire mains share the ceiling space without clashes.'],
     figs: [['img/museum-hero.jpg', '3D view of HVAC & firefighting system'], ['img/museum-3d2.jpg', 'Level 1 services, top view'], ['img/museum-iso.jpg', 'Level 1 services, isometric'], ['img/museum-plans.jpg', 'HVAC and firefighting floor plans']] },
-  { id: 'muttaqin', no: '08', cat: 'arc', title: 'Architecture: Rumah Muttaqin', draw: 'bungalow',
+  { id: 'muttaqin', no: '09', cat: 'arc', title: 'Architecture: Rumah Muttaqin', draw: 'bungalow',
     meta: [['Year', '2026'], ['Location', 'Kota Bharu, Kelantan, Malaysia'], ['Type', 'Single-storey family house · approx. 2,200 sq ft'], ['Role', 'Design and documentation'], ['Stage', 'Construction issue'], ['Scope', 'Floor plan, roof plan, roof structure, four elevations'], ['Software', 'Revit']],
     desc: ['A single-storey family house I designed and documented in Revit, now issued for construction. The plan fits four bedrooms, a living area, family area, kitchen and dining, laundry and a car porch onto a long, narrow plot, with the rooms opening onto an internal garden that runs down the side of the house.', 'The house sits under a 30° hipped tiled roof, a practical choice for a tropical climate: the overhangs shade the walls and shed heavy rain, and high-level timber louvres let hot air escape. I also drew the roof structure layout, setting out the roof beams, trusses and rafters for the builder.'],
     figs: [['img/house-elev-fb.jpg', 'Front and rear elevations'], ['img/house-plan.jpg', 'Floor plan with room areas'], ['img/house-roofstruct.jpg', 'Roof structure layout'], ['img/house-roof.jpg', 'Roof plan · 30° hipped roof'], ['img/house-elev-s1.jpg', 'Side elevation'], ['img/house-elev-s2.jpg', 'Side elevation']] },
-  { id: 'kitchen', no: '09', cat: 'arc', title: 'Kitchen Cabinet', draw: 'kitchen',
+  { id: 'kitchen', no: '10', cat: 'arc', title: 'Kitchen Cabinet', draw: 'kitchen',
     meta: [['Discipline', 'Architecture · joinery'], ['Projects', 'Kitchen & laundry fit-out; Golden Kitchen'], ['Stage', 'For construction · design proposal'], ['Scope', 'Plans, elevations, sections, 3D views, renders, fittings schedule'], ['Software', 'Revit 2026', 1]],
     desc: ['Construction drawings for a full kitchen and laundry fit-out: plans, sections and 3D views of every cabinet, with pull-out trays, tall pantry baskets, concealed LED lighting, socket positions and ventilation panels all dimensioned for the joiner.', 'Golden Kitchen is a dry and wet kitchen design modelled in Revit 2026. The dry kitchen has an arched display wall with floating oak shelves, a glass display cabinet with reeded doors and an island table; the wet kitchen has a sink and hob run with a dish rack, tall pantry and store. The drawings cover the layout plan, six annotated cabinet elevations with finishes (oak veneer, cream and taupe lacquer, travertine backsplash, quartz worktop) and 3D proposal views.'],
     figs: [['img/kitchen-3d.jpg', 'KC plan, 3D plan and render'], ['img/kitchen-section.jpg', 'KC 1 and island sections with fittings'], ['img/kitchen-render.jpg', 'Laundry cabinet render and sections'], ['img/siarah-3d01.jpg', 'Golden Kitchen · dry kitchen overall'], ['img/siarah-display.jpg', 'Golden Kitchen · arched display wall'], ['img/siarah-sink.jpg', 'Golden Kitchen · dry kitchen sink corner'], ['img/siarah-3d02.jpg', 'Golden Kitchen · display wall proposal'], ['img/siarah-3d03.jpg', 'Golden Kitchen · sink corner and glass cabinet'], ['img/siarah-3d04.jpg', 'Golden Kitchen · wet kitchen'], ['img/siarah-plan.jpg', 'Golden Kitchen · kitchen layout plan'], ['img/siarah-e03.jpg', 'Elev 03 · glass display cabinet'], ['img/siarah-e01.jpg', 'Elev 01 · dry kitchen sink wall'], ['img/siarah-e02.jpg', 'Elev 02 · dry kitchen hob wall'], ['img/siarah-e04.jpg', 'Elev 04 · dry kitchen display wall'], ['img/siarah-e05.jpg', 'Elev 05 · wet kitchen sink and hob wall'], ['img/siarah-e06.jpg', 'Elev 06 · wet kitchen west wall']] },
-  { id: 'schematic', no: '10', cat: 'hyd', title: 'Schematic', draw: 'siphon',
+  { id: 'schematic', no: '11', cat: 'hyd', title: 'Schematic', draw: 'siphon',
     meta: [['Project', 'Residential towers, Melbourne'], ['Year', '2022–24'], ['Discipline', 'Hydraulic · roof drainage'], ['System', 'Siphonic roof drainage, Tower 1 & Tower 2 terraces'], ['Software', 'Geberit ProPlanner']],
     desc: ['Siphonic roof drainage schematics for the terraces of two residential towers, designed in Geberit ProPlanner. Each schematic sizes every pipe run level by level, from the terrace outlets down the stack.', 'It was my first time using ProPlanner, and I picked it up quickly on a live project.'],
     figs: [['img/siphon-t1.jpg', 'Tower 1 terrace siphonic schematic'], ['img/siphon-t2.jpg', 'Tower 2 terraces siphonic schematic']] },
-  { id: 'roof', no: '11', cat: 'arc', title: 'Revit Family', draw: 'house',
+  { id: 'roof', no: '12', cat: 'arc', title: 'Revit Family', draw: 'house',
     meta: [['Discipline', 'Revit content'], ['Scope', 'Roof tile & ridge families, prefabrication families'], ['Software', 'Revit']],
     desc: ['Parametric Revit families built for real projects. For a pavilion roof, terracotta tile and hip and ridge shingle families with width, length and radius parameters model the roof covering as real components.', 'For a residential tower project, prefabrication families for the floor waste fire collar, type A balcony outlet and island bench cast-ins, detailed for factory prefabrication shop drawings.'],
     figs: [['img/roof-family.jpg', 'Roof assembly and tile family parameters'], ['img/family-prefab.jpg', 'Prefabrication families · fire collar, balcony outlet, cast-ins']] },
-  { id: 'plugins', no: '12', cat: 'auto', title: 'Plugins', draw: 'plugins',
-    meta: [['Plugins', 'SitiSpace Revit add-in: Add Penetration, Create Group, Multiple Group, Multiple CAD Link'], ['Platform', 'Revit 2025'], ['Scripts', 'Dynamo for Revit and Civil 3D'], ['Examples', 'Duplicating sheets, rotating elements, Civil 3D new layer']],
-    desc: ['SitiSpace is my own Revit add-in, with its own tab on the ribbon. It groups the tools I built for the tasks I repeat most on hydraulic projects: placing penetrations, placing groups in bulk and linking many CAD files at once.', 'Alongside it, my Dynamo scripts duplicate drawings in bulk with a prefix or suffix before they go on new sheets, rotate any number of elements to a set angle in one step, and move Civil 3D objects onto a new layer in one run instead of four manual steps.'],
-    figs: [['ribbon', 'SitiSpace tab in Revit 2025 · click a tool to see what it does'], ['img/dyn-sheets.jpg', 'Script #1 · duplicating sheets'], ['img/dyn-rotate.jpg', 'Script #2 · rotating elements'], ['img/dyn-layer.jpg', 'Script #3 · Civil 3D new layer']] },
+  { id: 'plugins', no: '13', cat: 'auto', title: 'Plugins', draw: 'plugins',
+    meta: [['Plugins', 'SitiSpace Revit add-in: Add Penetration, Create Group, Multiple Group, Multiple CAD Link, BCF Clash tools'], ['Platform', 'Revit 2025 / 2026'], ['Scripts', 'Dynamo for Revit and Civil 3D'], ['Examples', 'Duplicating sheets, rotating elements, Civil 3D new layer']],
+    desc: ['SitiSpace is my own Revit add-in, with its own tab on the ribbon. It groups the tools I built for the tasks I repeat most on hydraulic projects: placing penetrations, placing groups in bulk, linking many CAD files at once, and a BCF Clash panel that loads clash reports into Revit and steps through each issue with a section box around it.', 'Alongside it, my Dynamo scripts duplicate drawings in bulk with a prefix or suffix before they go on new sheets, rotate any number of elements to a set angle in one step, and move Civil 3D objects onto a new layer in one run instead of four manual steps.'],
+    figs: [['ribbon', 'SitiSpace tab in Revit · click a tool to see what it does'], ['img/dyn-sheets.jpg', 'Script #1 · duplicating sheets'], ['img/dyn-rotate.jpg', 'Script #2 · rotating elements'], ['img/dyn-layer.jpg', 'Script #3 · Civil 3D new layer']] },
 ];
 const TUTS = [
   ['Dynamo for repetitive work in Civil 3D', 'Dynamo · Civil 3D', 'https://youtu.be/DNinzmKmATk'],
@@ -717,6 +736,14 @@ const RV_ICONS = {
   pen: `<svg viewBox="0 0 32 32"><rect x="2" y="11" width="28" height="10" fill="#9aa0a6"/><rect x="11" y="2" width="10" height="28" fill="#9aa0a6"/><rect x="13" y="1" width="6" height="30" fill="#2f6fb5"/><rect x="12" y="11" width="8" height="10" fill="none" stroke="#c0392b" stroke-width="1.5"/></svg>`,
   grp: `<svg viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" fill="none" stroke="#2f6fb5" stroke-width="1.4" stroke-dasharray="2.5 2"/><rect x="8" y="9" width="7" height="7" fill="#3aa856"/><rect x="17" y="16" width="7" height="7" fill="#2f6fb5"/></svg>`,
   mgrp: `<svg viewBox="0 0 32 32">${[[3,3],[17,3],[3,17],[17,17]].map(([x,y])=>`<rect x="${x}" y="${y}" width="12" height="12" fill="#d9d9d9" stroke="#e08a2e" stroke-width="1.4"/><rect x="${x+3}" y="${y+3}" width="6" height="6" fill="#2f6fb5"/>`).join('')}</svg>`,
+  bcf: `<svg viewBox="0 0 32 32"><path d="M7 2h13l6 6v20H7z" fill="#fff" stroke="#2f6fb5" stroke-width="1.6"/><path d="M20 2v6h6" fill="none" stroke="#2f6fb5" stroke-width="1.4"/>${[11,15,19].map(y=>`<line x1="10" y1="${y}" x2="20" y2="${y}" stroke="#2f6fb5" stroke-width="1.4"/>`).join('')}<circle cx="23" cy="24" r="6" fill="#c0392b"/><path d="M23 21v6M20 24h6" stroke="#fff" stroke-width="1.8"/></svg>`,
+  flv: `<svg viewBox="0 0 32 32"><line x1="4" y1="10" x2="28" y2="10" stroke="#c0392b" stroke-width="2.4"/><circle cx="16" cy="11" r="6" fill="none" stroke="#2f6fb5" stroke-width="2.6"/><line x1="16" y1="17" x2="16" y2="30" stroke="#2f6fb5" stroke-width="2.6"/></svg>`,
+  goto: `<svg viewBox="0 0 32 32"><line x1="4" y1="10" x2="28" y2="10" stroke="#c0392b" stroke-width="2.4"/><circle cx="16" cy="11" r="6" fill="#d6e4f5" stroke="#2f6fb5" stroke-width="2.6"/><line x1="16" y1="17" x2="16" y2="30" stroke="#2f6fb5" stroke-width="2.6"/></svg>`,
+  prev: `<svg viewBox="0 0 32 32"><path d="M24 5 8 16l16 11z" fill="#2f6fb5"/><line x1="25" y1="5" x2="25" y2="27" stroke="#c0392b" stroke-width="1.6"/></svg>`,
+  next: `<svg viewBox="0 0 32 32"><path d="M8 5l16 11L8 27z" fill="#2f6fb5"/><line x1="7" y1="5" x2="7" y2="27" stroke="#c0392b" stroke-width="1.6"/></svg>`,
+  boxp: `<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" fill="#fff" stroke="#2f6fb5" stroke-width="2"/><path d="M16 9v14M9 16h14" stroke="#c0392b" stroke-width="2.6"/></svg>`,
+  boxm: `<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" fill="#fff" stroke="#2f6fb5" stroke-width="2"/><path d="M9 16h14" stroke="#2f6fb5" stroke-width="2.6"/></svg>`,
+  boxe: `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="8" fill="none" stroke="#2f6fb5" stroke-width="2.2"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" stroke="#2f6fb5" stroke-width="2.2"/></svg>`,
   cad: `<svg viewBox="0 0 32 32">${[[9,3,'#2f6fb5'],[6,8,'#c0392b'],[3,13,'#2f6fb5']].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="20" height="15" fill="#fff" stroke="${c}" stroke-width="1.4"/><line x1="${x}" y1="${y+4}" x2="${x+20}" y2="${y+4}" stroke="${c}" stroke-width="1.2"/>`).join('')}</svg>`,
 };
 const RV_TOOLS = [
@@ -724,11 +751,21 @@ const RV_TOOLS = [
   { id: 'grp', panel: 'Group Placement', name: 'Create Group', text: 'Creates a model group from the selected fixtures and pipework in one step, ready to repeat across typical apartments.' },
   { id: 'mgrp', panel: 'Group Placement', name: 'Multiple Group', text: 'Places a group at many locations at once instead of copying it room by room, which speeds up typical-floor setups.' },
   { id: 'cad', panel: 'CAD Links', name: 'Multiple CAD Link', text: 'Links many DWG files into the model in one go, each on the right level and position, instead of linking them one at a time.' },
+  { id: 'bcf', panel: 'BCF Clash', name: 'Load BCF', text: 'Loads a BCF clash report straight into Revit, so clashes found in coordination can be reviewed and fixed in the model without switching software.' },
+  { id: 'flv', panel: 'BCF Clash', name: 'Filter Level', text: 'Filters the loaded clash issues by level, so each floor can be worked through on its own.' },
+  { id: 'goto', panel: 'BCF Clash', name: 'Go To Issue', text: 'Opens a 3D view on the selected issue with a section box around it, so the clashing elements are on screen right away.' },
+  { id: 'prev', panel: 'BCF Clash', name: 'Previous Issue', text: 'Steps back to the previous clash issue in the list and zooms to it.' },
+  { id: 'next', panel: 'BCF Clash', name: 'Next Issue', text: 'Steps forward to the next clash issue in the list and zooms to it.' },
+  { id: 'boxp', panel: 'BCF Clash', name: 'Box +', small: true, text: 'Enlarges the section box around the current issue to show more of its surroundings.' },
+  { id: 'boxm', panel: 'BCF Clash', name: 'Box -', small: true, text: 'Shrinks the section box to focus tightly on the clashing elements.' },
+  { id: 'boxe', panel: 'BCF Clash', name: 'Edit Box', small: true, text: 'Lets the section box be adjusted by hand around the current issue.' },
 ];
 function ribbonHTML() {
   const tabs = ['Add-Ins', 'pyRevit', 'MCP', 'SitiSpace', 'Modify'].map(t => `<span class="${t === 'SitiSpace' ? 'on' : ''}">${t}</span>`).join('');
-  const panels = [...new Set(RV_TOOLS.map(t => t.panel))].map(pn => `<div class="rvpanel"><div class="rvbtns">${RV_TOOLS.filter(t => t.panel === pn).map(t =>
-    `<button type="button" class="rvb" data-rv="${t.id}" aria-pressed="false">${RV_ICONS[t.id]}<span>${t.name.replace(' ', '<br>')}${t.drop ? ' ▾' : ''}</span></button>`).join('')}</div><div class="rvtitle">${pn}</div></div>`).join('');
+  const panels = [...new Set(RV_TOOLS.map(t => t.panel))].map(pn => { const ts = RV_TOOLS.filter(t => t.panel === pn), sm = ts.filter(t => t.small);
+    return `<div class="rvpanel"><div class="rvbtns">${ts.filter(t => !t.small).map(t =>
+    `<button type="button" class="rvb" data-rv="${t.id}" aria-pressed="false">${RV_ICONS[t.id]}<span>${t.name.replace(' ', '<br>')}${t.drop ? ' ▾' : ''}</span></button>`).join('')}${sm.length ? `<div class="rvsm">${sm.map(t =>
+    `<button type="button" class="rvb rvs" data-rv="${t.id}" aria-pressed="false">${RV_ICONS[t.id]}<span>${t.name}</span></button>`).join('')}</div>` : ''}</div><div class="rvtitle">${pn}</div></div>`; }).join('');
   return `<div class="rv" role="group" aria-label="SitiSpace ribbon tab"><div class="rvtabs">${tabs}</div><div class="rvpanels">${panels}</div></div><div class="rvinfo" aria-live="polite"></div>`;
 }
 function wireRibbon(root) {
