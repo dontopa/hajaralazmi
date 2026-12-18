@@ -717,8 +717,8 @@ const PROJECTS = [
     desc: ['Parametric Revit families built for real projects. For a pavilion roof, terracotta tile and hip and ridge shingle families with width, length and radius parameters model the roof covering as real components.', 'For a residential tower project, prefabrication families for the floor waste fire collar, type A balcony outlet and island bench cast-ins, detailed for factory prefabrication shop drawings.'],
     figs: [['img/roof-family.jpg', 'Roof assembly and tile family parameters'], ['img/family-prefab.jpg', 'Prefabrication families · fire collar, balcony outlet, cast-ins']] },
   { id: 'plugins', no: '13', cat: 'auto', title: 'Plugins', draw: 'plugins',
-    meta: [['Plugins', 'SitiSpace Revit add-in: Add Penetration, Create Group, Multiple Group, Multiple CAD Link, BCF Clash tools'], ['Platform', 'Revit 2025 / 2026'], ['Scripts', 'Dynamo for Revit and Civil 3D'], ['Examples', 'Duplicating sheets, rotating elements, Civil 3D new layer']],
-    desc: ['SitiSpace is my own Revit add-in, with its own tab on the ribbon. It groups the tools I built for the tasks I repeat most on hydraulic projects: placing penetrations, placing groups in bulk, linking many CAD files at once, and a BCF Clash panel that loads clash reports into Revit and steps through each issue with a section box around it.', 'Alongside it, my Dynamo scripts duplicate drawings in bulk with a prefix or suffix before they go on new sheets, rotate any number of elements to a set angle in one step, and move Civil 3D objects onto a new layer in one run instead of four manual steps.'],
+    meta: [['Plugins', 'SitiSpace Revit add-in: Add Penetration, Create Group, Multiple Group, Multiple CAD Link, BCF Clash tools, Cloud Changes'], ['Platform', 'Revit 2025 / 2026'], ['Scripts', 'Dynamo for Revit and Civil 3D'], ['Examples', 'Duplicating sheets, rotating elements, Civil 3D new layer']],
+    desc: ['SitiSpace is my own Revit add-in, with its own tab on the ribbon. It groups the tools I built for the tasks I repeat most on hydraulic projects: placing penetrations, placing groups in bulk, linking many CAD files at once, a BCF Clash panel that loads clash reports into Revit and steps through each issue with a section box around it, and a Revisions panel whose Cloud Changes tool clouds model changes for the next issue of drawings.', 'Alongside it, my Dynamo scripts duplicate drawings in bulk with a prefix or suffix before they go on new sheets, rotate any number of elements to a set angle in one step, and move Civil 3D objects onto a new layer in one run instead of four manual steps.'],
     figs: [['ribbon', 'SitiSpace tab in Revit · click a tool to see what it does'], ['img/dyn-sheets.jpg', 'Script #1 · duplicating sheets'], ['img/dyn-rotate.jpg', 'Script #2 · rotating elements'], ['img/dyn-layer.jpg', 'Script #3 · Civil 3D new layer']] },
 ];
 const TUTS = [
@@ -741,9 +741,7 @@ const RV_ICONS = {
   goto: `<svg viewBox="0 0 32 32"><line x1="4" y1="10" x2="28" y2="10" stroke="#c0392b" stroke-width="2.4"/><circle cx="16" cy="11" r="6" fill="#d6e4f5" stroke="#2f6fb5" stroke-width="2.6"/><line x1="16" y1="17" x2="16" y2="30" stroke="#2f6fb5" stroke-width="2.6"/></svg>`,
   prev: `<svg viewBox="0 0 32 32"><path d="M24 5 8 16l16 11z" fill="#2f6fb5"/><line x1="25" y1="5" x2="25" y2="27" stroke="#c0392b" stroke-width="1.6"/></svg>`,
   next: `<svg viewBox="0 0 32 32"><path d="M8 5l16 11L8 27z" fill="#2f6fb5"/><line x1="7" y1="5" x2="7" y2="27" stroke="#c0392b" stroke-width="1.6"/></svg>`,
-  boxp: `<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" fill="#fff" stroke="#2f6fb5" stroke-width="2"/><path d="M16 9v14M9 16h14" stroke="#c0392b" stroke-width="2.6"/></svg>`,
-  boxm: `<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" fill="#fff" stroke="#2f6fb5" stroke-width="2"/><path d="M9 16h14" stroke="#2f6fb5" stroke-width="2.6"/></svg>`,
-  boxe: `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="8" fill="none" stroke="#2f6fb5" stroke-width="2.2"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" stroke="#2f6fb5" stroke-width="2.2"/></svg>`,
+  rev: `<svg viewBox="0 0 32 32"><rect x="9" y="12" width="14" height="8" fill="#2f6fb5"/><path d="M6 9q2-4 5-2q2-4 5-1q3-4 6 0q4-1 5 3q4 2 1 5q3 3 0 6q1 4-4 4q-2 4-6 1q-3 3-6 0q-4 2-5-2q-4-1-2-5q-3-3 0-6q-1-3 2-3z" fill="none" stroke="#c0392b" stroke-width="1.6"/></svg>`,
   cad: `<svg viewBox="0 0 32 32">${[[9,3,'#2f6fb5'],[6,8,'#c0392b'],[3,13,'#2f6fb5']].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="20" height="15" fill="#fff" stroke="${c}" stroke-width="1.4"/><line x1="${x}" y1="${y+4}" x2="${x+20}" y2="${y+4}" stroke="${c}" stroke-width="1.2"/>`).join('')}</svg>`,
 };
 const RV_TOOLS = [
@@ -756,9 +754,7 @@ const RV_TOOLS = [
   { id: 'goto', panel: 'BCF Clash', name: 'Go To Issue', text: 'Opens a 3D view on the selected issue with a section box around it, so the clashing elements are on screen right away.' },
   { id: 'prev', panel: 'BCF Clash', name: 'Previous Issue', text: 'Steps back to the previous clash issue in the list and zooms to it.' },
   { id: 'next', panel: 'BCF Clash', name: 'Next Issue', text: 'Steps forward to the next clash issue in the list and zooms to it.' },
-  { id: 'boxp', panel: 'BCF Clash', name: 'Box +', small: true, text: 'Enlarges the section box around the current issue to show more of its surroundings.' },
-  { id: 'boxm', panel: 'BCF Clash', name: 'Box -', small: true, text: 'Shrinks the section box to focus tightly on the clashing elements.' },
-  { id: 'boxe', panel: 'BCF Clash', name: 'Edit Box', small: true, text: 'Lets the section box be adjusted by hand around the current issue.' },
+  { id: 'rev', panel: 'Revisions', name: 'Cloud Changes', text: 'Draws revision clouds around the elements that changed in the model, so updated areas are marked on the sheets without clouding each change by hand.' },
 ];
 function ribbonHTML() {
   const tabs = ['Add-Ins', 'pyRevit', 'MCP', 'SitiSpace', 'Modify'].map(t => `<span class="${t === 'SitiSpace' ? 'on' : ''}">${t}</span>`).join('');
